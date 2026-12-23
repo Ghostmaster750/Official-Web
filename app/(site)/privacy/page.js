@@ -1,0 +1,12 @@
+import { site } from "@/lib/site";
+export const metadata = { title: "Privacy", alternates: { canonical: "/privacy" } };
+export default function Page() {
+  return (
+    <div className="wrap page prose"><h1>Privacy</h1>
+      <h2>What we collect</h2><p>When you send an enquiry, we receive the details you enter and any file you attach. We use them to reply, quote and supply your order.</p>
+      <h2>How enquiries reach us</h2><p>The enquiry form is delivered to our email by FormSubmit, a form service. If you use WhatsApp instead, WhatsApp’s own terms apply.</p>
+      <h2>Your enquiry list</h2><p>Products you add are saved in your browser so the list is there when you return. We only see the list if you send it. You can clear it by removing the items or clearing your browser data.</p>
+      <h2>Tracking</h2><p>This site has no advertising or analytics cookies.</p>
+      <h2>Questions</h2><p>To see, correct or delete what we hold about you, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
+  );
+}
