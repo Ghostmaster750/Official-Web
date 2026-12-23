@@ -10,16 +10,9 @@ It is built with Next.js and exports plain static pages, so it needs no server o
 
 This repository is connected to Vercel. Every branch gets a test address, and whatever is merged into `main` goes live on www.sjimpexllp.com. `vercel.json` sets the build, so no Vercel settings need changing. The previous version of the site is in the history of `main`.
 
-## Turn on the enquiry form
+## Enquiries
 
-Enquiries are emailed to dev@sjimpexllp.com by [FormSubmit](https://formsubmit.co), which needs no account.
-
-1. Send a test enquiry from the Vercel test address.
-2. Open the confirmation email from FormSubmit, checking spam too, and press the activation link.
-3. Send a second test with a file attached and check that it arrives.
-4. Repeat the test once the site is on your own domain.
-
-Do this before you merge into `main`. Until the form is activated, enquiries are not delivered.
+The form opens the visitor's own email app or WhatsApp with the enquiry typed in, addressed to the details in `lib/site.js`. There is no form service to activate or keep running.
 
 ## Old links
 
