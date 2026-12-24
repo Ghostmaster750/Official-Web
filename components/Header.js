@@ -7,9 +7,9 @@ import { useEnquiry } from "./Enquiry";
 import SearchBox from "./SearchBox";
 
 const light = [["/lighting#range", "Range"], ["/lighting#unimatrix", "UniMatrix"], ["/lighting#savings", "Savings calculator"]];
-const aprica = [["dc-link", "DC-link capacitors"], ["ac-film", "AC filter capacitors"], ["x2", "X2 suppression capacitors"], ["fan", "Fan regulator capacitors"], ["wire", "Wire-wound resistors"], ["socket", "Round-pin IC sockets"]];
+const aprica = [["dc-link", "DC-link capacitors"], ["ac-film", "AC filter capacitors"], ["x2", "X2 suppression capacitors"], ["fan", "Metallised polypropylene safety film capacitors (for fan regulators)"], ["wire", "Wire-wound resistors"], ["socket", "Round-pin IC sockets"]];
 const main = [
-  { h: "/products", t: "Products", menu: <ul className="pics6">{categories.map((c) => <li key={c.slug}><Link href={`/products?category=${c.slug}`}><span className="tile"><img src={`/images/${c.img}.webp`} alt="" width="150" height="150" loading="lazy" /></span>{c.name}</Link></li>)}</ul> },
+  { h: "/products", t: "Products", menu: <ul className="pics6 five">{categories.map((c) => <li key={c.slug}><Link href={`/products?category=${c.slug}`}><span className="tile"><img src={`/images/${c.img}.webp`} alt="" width="150" height="150" loading="lazy" /></span>{c.name}</Link></li>)}</ul> },
   { h: "/dealerships", t: "Dealerships", menu: <ul className="logos7">{dealers.map((b) => <li key={b.slug}><Link href={`/dealerships/${b.slug}`} aria-label={b.name}><img src={`/brands/${b.logo}.webp`} alt="" loading="lazy" /></Link></li>)}</ul> },
   { h: "/aprica-components", t: "Aprica Components", menu: <ul className="pics6">{aprica.map(([s, t]) => <li key={s}><Link href={`/products/${s}`}><span className="tile"><img src={`/images/${s}.webp`} alt="" width="150" height="150" loading="lazy" /></span>{t}</Link></li>)}</ul> },
   { h: "/applications", t: "Applications" }, { h: "/about", t: "About" }, { h: "/contact", t: "Contact" },

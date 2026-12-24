@@ -8,7 +8,7 @@ import { products } from "@/lib/products";
 import { waLink } from "@/lib/site";
 
 export const metadata = { alternates: { canonical: "/" } };
-const cards = [["capacitors", "Capacitors", "Film, electrolytic, ceramic, motor and supercapacitors", "cat-capacitors", 1], ["resistors", "Resistors", "Carbon, metal film, wire-wound, fusible and chip", "cat-resistors", 1], ["connectors", "IC sockets and headers", "Round-pin sockets and burg strips", "cat-connectors", 1], ["controls", "Potentiometers and presets", "Rotary and trimming", "potentiometer"], ["semiconductors", "Diodes and rectifiers", "SMD diodes, bridges and TVS", "bridge"], ["materials", "Capacitor films", "Metallised plastic film", "metallised-film"]];
+const cards = [["capacitors", "Capacitors", "Film, electrolytic, ceramic, motor and supercapacitors", "cat-capacitors", 1], ["resistors", "Resistors", "Carbon, metal film, wire-wound, fusible and chip", "cat-resistors", 1], ["connectors", "IC sockets and headers", "Round-pin sockets and burg strips", "cat-connectors", 1], ["controls", "Potentiometers and presets", "Rotary and trimming", "potentiometer"], ["semiconductors", "Diodes and rectifiers", "SMD diodes, bridges and TVS", "bridge"]];
 const path = [["Design", "Tell us the voltage, ripple, temperature and board space. We’ll suggest ratings and send the datasheet, so your layout can move ahead."], ["Sample", "Try the part in your own circuit. We supply prototype quantities, so you can prove the design before you commit."], ["Quote", "Send one bill of materials. We’ll price it across every brand we handle, and name any alternative clearly for you to approve."], ["Production", "Move to repeat orders with the same contact and the same agreed parts. As your volumes grow, we plan the supply with you."]];
 
 export default function Home() {
@@ -33,7 +33,7 @@ export default function Home() {
 
       <section className="wrap cats">
         <div className="top"><h2 data-r="">Capacitors, resistors and more, from one source</h2><div className="seek"><SearchBox examples={["0.1 µF 275 VAC", "10 W wire-wound"]} /></div></div>
-        <div className="bento">{cards.map(([s, t, d, img, photo], i) => <Link key={s} href={`/products?category=${s}`} className={photo ? "card photo" : "card"} data-r="wipe" style={{ "--d": `${(i % 3) * 90}ms` }}><img src={`/images/${img}.webp`} alt="" loading="lazy" /><span><b>{t}</b><small>{d}</small><em>{products.filter((p) => p.cat === s).length} {s === "materials" ? "family" : "families"}</em></span></Link>)}</div>
+        <div className="bento">{cards.map(([s, t, d, img, photo], i) => <Link key={s} href={`/products?category=${s}`} className={photo ? "card photo" : "card"} data-r="wipe" style={{ "--d": `${(i % 3) * 90}ms` }}><img src={`/images/${img}.webp`} alt="" loading="lazy" /><span><b>{t}</b><small>{d}</small><em>{products.filter((p) => p.cat === s).length} families</em></span></Link>)}</div>
       </section>
 
       <section className="labs"><div className="wrap">

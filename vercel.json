@@ -74,6 +74,11 @@
       "source": "/products/:slug(mood|downlight|spot|stadium|flameproof|clean-room|underwater|architectural)",
       "destination": "/lighting",
       "permanent": true
+    },
+    {
+      "source": "/products/metallised-film",
+      "destination": "/products",
+      "permanent": true
     }
   ],
   "headers": [

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Band from "@/components/Band";
 import Words from "@/components/Words";
+import { products } from "@/lib/products";
 import { site } from "@/lib/site";
 export const metadata = { title: "About us", description: "SJ IMPEX LLP is a Mumbai components company, established in 2014 and led by Sachin Mehta, with more than 36 years in electronic components, and Dev Mehta.", alternates: { canonical: "/about" } };
-const stats = [[36, "+", "years of experience leading the company"], [2014, "", "the year SJ IMPEX was established"], [7, "", "authorised Indian dealerships"], [28, "", "product families in the catalogue"]];
+const stats = [[36, "+", "years of experience leading the company"], [2014, "", "the year SJ IMPEX was established"], [7, "", "authorised Indian dealerships"], [products.length, "", "product families in the catalogue"]];
 const how = [
   ["We start with the circuit", "A capacitor can match on value and voltage and still be wrong for the job. Ripple current, ambient temperature, pulse stress and lead pitch all decide how long it lasts. So we ask about the working conditions first, and suggest a part second."],
   ["We put the data up front", "For our Aprica film capacitors we publish body size, pitch, lead diameter and tolerance. Your designer can start the board layout before the sample arrives, and your buyer can check that the part matches the drawing."],
