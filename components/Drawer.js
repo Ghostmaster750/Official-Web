@@ -8,7 +8,8 @@ import Img from "./Img";
 // The visitor's list, sliding in from the side so they keep their place on the page. Loaded the first time it is opened.
 export default function Drawer({ list, open, shut, remove, setQty }) {
   const box = useRef(null);
-  useEffect(() => { const d = box.current; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
+  // --bar holds the width of the page’s scrollbar, so the page stays still when the panel hides it
+  useEffect(() => { const d = box.current; if (open && !d.open) { const r = document.documentElement; r.style.setProperty("--bar", `${innerWidth - r.clientWidth}px`); d.showModal(); } if (!open && d.open) d.close(); }, [open]);
   const text = ["Hello, I would like a quotation for:", ...list.map((i) => `- ${line(i)}`)].join("\n"), fits = encodeURIComponent(text).length < LONG * 2;
   return (
     <dialog ref={box} className="drawer" aria-labelledby="drawer-h" onClose={shut} onClick={(e) => e.target === box.current && shut()}>
