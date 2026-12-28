@@ -2,6 +2,8 @@ import Link from "next/link";
 import { site, waLink } from "@/lib/site";
 import { categories, dealers } from "@/lib/brands";
 import { lights } from "@/lib/lighting";
+// Footer links are fetched when they are used, so a page view stays light.
+const L = (p) => <Link prefetch={false} {...p} />;
 
 export default function Footer({ lighting = false }) {
   return (
@@ -13,22 +15,22 @@ export default function Footer({ lighting = false }) {
           <p>{site.hours}</p>
         </div>
         {lighting ? (
-          <div><h2>Aprica Lighting</h2><ul>{lights.map((l) => <li key={l.slug}><Link href={`/lighting/${l.slug}`}>{l.name}</Link></li>)}</ul></div>
+          <div><h2>Aprica Lighting</h2><ul>{lights.map((l) => <li key={l.slug}><L href={`/lighting/${l.slug}`}>{l.name}</L></li>)}</ul></div>
         ) : (<>
-          <div><h2>Products</h2><ul>{categories.map((c) => <li key={c.slug}><Link href={`/products?category=${c.slug}`}>{c.name}</Link></li>)}</ul></div>
-          <div><h2>Dealerships</h2><ul>{dealers.map((b) => <li key={b.slug}><Link href={`/dealerships/${b.slug}`}>{b.name}</Link></li>)}</ul></div>
+          <div><h2>Products</h2><ul>{categories.map((c) => <li key={c.slug}><L href={`/products/${c.slug}`}>{c.name}</L></li>)}<li><L href="/products">Full catalogue</L></li></ul></div>
+          <div><h2>Dealerships</h2><ul>{dealers.map((b) => <li key={b.slug}><L href={`/dealerships/${b.slug}`}>{b.name}</L></li>)}</ul></div>
         </>)}
         <div>
           <h2>{lighting ? "SJ IMPEX LLP" : "Company"}</h2>
           <ul>
-            {lighting ? <li><Link href="/">Electronic components</Link></li> : <li><Link href="/aprica-components">Aprica Components</Link></li>}
-            {!lighting && <li><Link href="/lighting">Aprica Lighting</Link></li>}
-            <li><Link href="/about">About</Link></li><li><Link href="/contact">Contact</Link></li><li><Link href="/privacy">Privacy</Link></li>
+            {lighting ? <li><L href="/">Electronic components</L></li> : <li><L href="/aprica-components">Aprica Components</L></li>}
+            {!lighting && <><li><L href="/lighting">Aprica Lighting</L></li><li><L href="/applications">Applications</L></li><li><L href="/tools">Tools and guides</L></li></>}
+            <li><L href="/about">About</L></li><li><L href="/contact">Contact</L></li><li><L href="/privacy">Privacy</L></li>
           </ul>
         </div>
         <div>
           <h2>Talk to us</h2>
-          <ul><li><a href={`tel:${site.tel}`}>{site.phone}</a></li><li><a href={waLink()}>WhatsApp</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul>
+          <ul><li><a href={`tel:${site.tel}`}>{site.phone}</a></li><li><a href={waLink()}>WhatsApp</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={site.map}>Get directions</a></li>{!lighting && <li><a href="/datasheets/sj-impex-line-card.pdf">Line card (PDF)</a></li>}</ul>
         </div>
       </div>
       <p className="wrap legal">© {new Date().getFullYear()} SJ IMPEX LLP. Aprica is a brand of SJ IMPEX LLP. Other names and logos belong to their owners.</p>

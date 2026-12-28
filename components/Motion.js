@@ -5,6 +5,7 @@ import { useEffect } from "react";
 export default function Motion() {
   useEffect(() => {
     window.__motion = true;
+    setTimeout(() => { document.documentElement.dataset.nav = ""; }, 600); // from now on, a new page is a move within the site
     const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add("in");

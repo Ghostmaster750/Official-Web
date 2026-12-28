@@ -14,7 +14,7 @@ export default async function Page({ params }) {
   return (
     <main className="sheet">
       <header><span className="lockup"><img src="/aprica.svg" alt="Aprica" /><span>{isL ? "Lighting" : "Components"}</span></span><span>Datasheet</span></header>
-      <div className="st"><div><h1>{x.name}</h1><p>{p && p.slug === "polyester" ? "General-purpose dipped film capacitors for coupling, bypass and filtering." : x.text}</p></div><img src={`/images/${x.img}.webp`} alt="" /></div>
+      <div className="st"><div><h1>{x.name}</h1><p>{x.text}</p></div><img src={`/images/${x.img}.webp`} alt="" /></div>
       {p && <><h2>Ratings and dimensions</h2><T {...table(p)} /><p className="fine">Dimensions in mm. {p.note}</p>
         <div className={`draws n${show.length}`}>{show.map((r) => <figure key={r.label}><Drawing shape={p.shape} d={r.d} label={r.label} /><figcaption>{r.label}</figcaption></figure>)}</div></>}
       {l && <><h2>Power and dimensions</h2><div className="pair"><T head={["Power", "Light output"]} rows={l.watts.map((w) => [`${w} W`, lm(w)])} />{l.dim ? <T head={l.dim.head} rows={l.dim.rows} /> : <p>Dimensions depend on the model, and come with your quotation.</p>}</div><p className="fine">Light output is calculated at 130 to 140 lm per watt.{l.dim ? ` Dimensions in ${l.dim.unit}.` : ""}</p></>}

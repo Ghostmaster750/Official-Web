@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Img from "./Img";
 
 const steps = [
   { h: "Inside our 75 µF capacitor", p: "Scroll to take one apart. This is our 700 VDC DC-link part, modelled at its real proportions." },
@@ -43,8 +44,9 @@ async function scene(canvas, T, RoundedBoxGeometry, RoomEnvironment) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const m = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 3, 20), cu); m.position.set(sx * 2.625, -1.7, sz * 1.015); legs.add(m); }
   const pot = new T.Mesh(new RoundedBoxGeometry(L - 0.14, 0.3, D - 0.14, 3, 0.06), std({ color: "#0d1220", roughness: 0.75, clearcoat: 0 })); pot.position.y = -2.32; g.add(pot);
   let cur = 0, px = 0, py = 0, tx = 0, ty = 0;
+  await r.compileAsync(s, cam); // prepares the materials in the background, so the page stays responsive
   return {
-    size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w) return; r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); },
+    size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w) return; r.setPixelRatio(Math.min(devicePixelRatio, w < 820 ? 1.75 : 2)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); },
     point(x, y) { tx = x; ty = y; },
     draw(p, instant) {
       cur += (p - cur) * (instant ? 1 : 0.12); px += (tx - px) * 0.06; py += (ty - py) * 0.06;
@@ -71,9 +73,17 @@ export default function Teardown() {
     const prog = () => { const b = el.getBoundingClientRect(); return clamp(-b.top / (b.height - innerHeight)); };
     const tick = () => { f = 0; if (!seen) return; const p = prog(); setAt(Math.min(4, Math.floor(p * 5.05))); el.style.setProperty("--p", p.toFixed(4)); if (api?.draw(p, calm)) f = requestAnimationFrame(tick); };
     const on = () => { f ||= requestAnimationFrame(tick); };
+    // Waits for the page to load and the visitor to start scrolling, so the first view stays quick. Visitors saving data get a photo instead.
+    const calmly = () => new Promise((go) => {
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200));
+      const moved = () => { ["scroll", "pointerdown", "keydown"].forEach((e) => removeEventListener(e, moved)); document.readyState === "complete" ? idle() : addEventListener("load", idle, { once: true }); };
+      scrollY > 0 ? moved() : ["scroll", "pointerdown", "keydown"].forEach((e) => addEventListener(e, moved, { passive: true }));
+    });
     const load = async () => {
       if (loading) return; loading = true;
+      if (navigator.connection?.saveData) { setState("flat"); return; }
       try {
+        await calmly(); if (dead) return;
         const [T, a, b] = await Promise.all([import("three"), import("three/addons/geometries/RoundedBoxGeometry.js"), import("three/addons/environments/RoomEnvironment.js")]);
         if (dead) return; api = await scene(canvas.current, T, a.RoundedBoxGeometry, b.RoomEnvironment); api.size(); api.draw(prog(), true); setState("ready"); on();
       } catch { setState("flat"); }
@@ -85,7 +95,7 @@ export default function Teardown() {
   }, []);
   return (
     <section className={`teardown ${state}`} ref={host} aria-label="Inside an Aprica DC-link capacitor">
-      <div className="pin"><canvas ref={canvas} aria-hidden="true" />{state === "flat" && <img className="flatpic" src="/images/dc-link.webp" alt="Aprica 75 µF 700 VDC capacitor" />}
+      <div className="pin"><canvas ref={canvas} aria-hidden="true" />{state === "flat" && <Img className="flatpic" name="dc-link" size={460} alt="Aprica 75 µF 700 VDC capacitor" />}
         <div className="wrap"><div className="steps">{steps.map((s, i) => (
           <article key={s.h} className={i === at ? "on" : i < at ? "gone" : ""}><h2>{s.h}</h2><p>{s.p}</p>{s.end && <div className="acts"><Link className="btn" href={`/products/dc-link?rating=${encodeURIComponent("75 µF 700 VDC")}`}>See ratings and drawings</Link><Link className="btn line" href="/aprica-components">All Aprica Components</Link></div>}</article>
         ))}</div></div>

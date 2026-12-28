@@ -1,0 +1,67 @@
+// Run with: npm test
+import test from "node:test"; import assert from "node:assert/strict";
+import * as c from "../lib/calc.js"; import { search } from "../lib/search.js"; import { readBom } from "../lib/bom.js"; import { products, productBy } from "../lib/products.js"; import { notes } from "../lib/notes.js"; import { categories, sectors } from "../lib/brands.js"; import { circuits } from "../lib/circuits.js";
+const close = (a, b, p = 0.005) => assert.ok(Math.abs(a - b) <= Math.abs(b) * p, `${a} is not close to ${b}`);
+
+test("capacitor markings", () => {
+  for (const [t, pf] of [["104", 1e5], ["104K", 1e5], ["2A104J", 1e5], ["0.1uF", 1e5], ["0.1 µF", 1e5], ["100nF", 1e5], ["100 KPF", 1e5], ["4n7", 4700], ["472M", 4700], ["2u2", 2.2e6], ["2.5 mfd", 2.5e6], ["225K", 2.2e6], ["47", 47], ["4R7", 4.7], ["479", 4.7], [".047", 47000], ["105", 1e6], ["474J", 470000], ["22", 22]]) close(c.readCap(t)?.pf ?? 0, pf, 1e-9);
+  const m = c.readCap("2A104J"); assert.equal(m.volts, 100); assert.equal(m.tol, 5); assert.equal(m.letter, "J");
+  assert.equal(c.readCap("2J225K").volts, 630);
+  for (const t of ["", "abc", "104X", "2Z104J", "0", "12345", "107", "bc547"]) assert.equal(c.readCap(t), null, t);
+  for (const [pf, code] of [[1e5, "104"], [4700, "472"], [47, "470"], [4.7, "4R7"], [2.2e6, "225"], [1e6, "105"], [220, "221"], [10, "100"]]) assert.equal(c.capCode(pf), code);
+  assert.equal(c.capCode(123456), null);
+  assert.deepEqual(c.capIn(1e5), { pF: "100,000", nF: "100", "µF": "0.1" }); assert.deepEqual(c.capIn(4.7), { pF: "4.7", nF: "0.0047", "µF": "0.0000047" }); assert.equal(c.capIn(2.2e6).pF, "2,200,000");
+  assert.equal(c.capText(1e5), "0.1 µF"); assert.equal(c.capText(4700), "4.7 nF"); assert.equal(c.capText(47), "47 pF");
+  assert.deepEqual(c.capRange(100, 10).map(Math.round), [90, 110]); assert.deepEqual(c.capRange(100, [-20, 80]).map(Math.round), [80, 180]); assert.deepEqual(c.capRange(4.7, "±0.5 pF").map((x) => +x.toFixed(1)), [4.2, 5.2]);
+});
+test("codes printed on the Aprica range agree with the tool", () => {
+  for (const p of products) for (const r of p.rows || []) if (r.code) { const m = c.readCap(r.code); close(m.pf / 1e6, r.s.uf, 1e-9); }
+});
+test("resistor bands", () => {
+  assert.deepEqual(c.toBands(4700, 4), { digits: [4, 7], exp: 2, exact: true }); assert.deepEqual(c.toBands(4700, 5), { digits: [4, 7, 0], exp: 1, exact: true });
+  assert.deepEqual(c.toBands(0.47, 4), { digits: [4, 7], exp: -2, exact: true }); assert.deepEqual(c.toBands(10, 4), { digits: [1, 0], exp: 0, exact: true }); assert.deepEqual(c.toBands(1e6, 4), { digits: [1, 0], exp: 5, exact: true });
+  assert.equal(c.toBands(4990, 4).exact, false); assert.equal(c.toBands(4990, 5).exact, true); assert.deepEqual(c.toBands(0.1, 4), { digits: [1, 0], exp: -2, exact: true });
+  for (const [t, o] of [["4k7", 4700], ["4.7k", 4700], ["470R", 470], ["470", 470], ["1M", 1e6], ["0R22", 0.22], ["10 kΩ", 1e4], ["2.2 ohm", 2.2], ["100 ohms", 100]]) close(c.readOhm(t), o, 1e-9);
+  assert.equal(c.readOhm("x"), null); assert.equal(c.ohmText(4700), "4.7 kΩ"); assert.equal(c.fromBands([4, 7], -2), 0.47);
+  for (let i = 0; i < 24; i++) for (let e = -2; e <= 7; e++) { const o = +(c.E24[i] * 10 ** e).toPrecision(6), b = c.toBands(o, 4); assert.ok(b.exact, String(o)); close(c.fromBands(b.digits, b.exp), o, 1e-9); }
+});
+test("standard values", () => {
+  assert.equal(c.nearest(4800, c.E24), 4700); assert.equal(c.nearest(9800, c.E24), 10000); assert.equal(c.atMost(184000), 180000); assert.equal(c.atMost(1e5), 1e5); assert.equal(c.atMost(99999), 91000);
+  for (const v of [10, 10.2, 10.5, 48.7, 49.9, 97.6]) assert.ok(c.E96.includes(v), String(v));
+});
+test("mains current and discharge, against published examples", () => {
+  close(c.reactance(1, 50), 3183.1, 1e-4); // 1 µF is about 3.18 kΩ at 50 Hz
+  close(c.capCurrent(10, 440, 50), 1.382, 0.001); close(c.capFromCurrent(1.382, 440, 50), 10, 0.001);
+  // Future Electronics: 184 kΩ takes a mains X capacitor from the peak of 264 V AC to 34 V in 1 s, and dissipates 377 mW
+  const R = c.bleedMax(2.27, 264 * Math.SQRT2, 34, 1); close(R, 184000, 0.01); close(264 ** 2 / R, 0.377, 0.01);
+});
+test("discharge resistor suggestions hold up", () => {
+  const m = c.bleed({ uf: 0.68, v: 264, ac: true, to: 34, s: 1 }); assert.deepEqual([m.n, m.each, m.rating[0]], [2, 300000, "1/4 W"]); assert.ok(m.time <= 1);
+  const d = c.bleed({ uf: 75, v: 700, ac: false, to: 60, s: 60 }); assert.deepEqual([d.n, d.each, d.rating[0]], [3, 100000, "2 W"]); assert.ok(d.time <= 60); close(d.loss, 1.633, 0.001);
+  for (const uf of [0.1, 0.47, 1, 12, 470]) for (const v of [24, 230, 400, 800]) for (const s of [0.5, 1, 5, 60]) { const r = c.bleed({ uf, v, ac: v === 230, to: 15, s }); assert.ok(r.time <= s * 1.0001 && r.each <= r.max); assert.ok(r.time > s * 0.85, `${uf} ${v} ${s} ${r.time}`); }
+});
+test("search finds what buyers type", () => {
+  const top = (q) => search(q).hits[0]?.product.slug, any = (q) => { const r = search(q); return [...r.hits.map((h) => h.product.slug), ...r.also.map((p) => p.slug)]; };
+  for (const [q, s] of [["0.1uF 275VAC X2", "x2"], ["fan regulator", "fan"], ["225K 250VAC", "fan"], ["10 W wire-wound", "wire"], ["24 pin socket", "socket"], ["super capacitor", "supercapacitor"], ["electrolitic capasitor", "electrolytic"], ["polyster capacitor", "polyester"], ["starting condenser", "motor-start"], ["running condenser", "motor-run"], ["berg strip", "burg-strips"], ["ic base", "socket"], ["trimpot", "preset"], ["100 kpf 100v", "film"], ["potentiometre", "potentiometer"], ["10k 1/4w cfr", "carbon"], ["vishay x2 capacitor", "x2"], ["transorb", "tvs"], ["mfr 1%", "metal"], ["75uf 700vdc", "dc-link"], ["mov 0.1uf 310vac", "x2"], ["0.47/310", "x2"], ["0.1/630v", "polyester"], ["1/250 fan", "fan"], ["smaj15a", "tvs"], ["0805 capacitor", "chip"], ["1210", "chip"]]) assert.equal(top(q), s, q);
+  assert.ok(any("2.5 condenser fan 440v").includes("motor-run")); assert.ok(any("470uf 35v").includes("electrolytic")); assert.ok(any("10k 1/4w 1%").includes("metal")); assert.ok(!any("470uf 35v").includes("ceramic")); assert.ok(any("0.47uf 630v").includes("polyester")); assert.ok(!any("0.47uf 630v").includes("electrolytic")); assert.ok(any("30uf 900vdc").includes("dc-link")); assert.ok(any("10k linear pot").includes("potentiometer")); assert.ok(any("led driver").length > 5);
+  for (const q of ["bc547", "lm358", "relay 12v spdt", "transistor", "varistor"]) assert.equal(search(q).hits.length, 0, q);
+  assert.equal(search("").hits.length, products.length);
+  assert.ok(!search("104k").hits.some((h) => h.product.cat === "resistors")); assert.ok(search("470k resistor").hits.length + search("470k resistor").also.length > 0);
+});
+test("pasted parts lists", () => {
+  const a = readBom("Sr\tPart\tMake\tQty\n1\tBC547\tCDIL\t100\n2\t0.1uF 275VAC X2\tAny\t500\n3\t470uF 35V\tKeltron\t1,000");
+  assert.deepEqual(a.map((x) => [x.name, x.qty]), [["BC547, CDIL", "100"], ["0.1uF 275VAC X2, Any", "500"], ["470uF 35V, Keltron", "1,000"]]); assert.equal(a[1].match.slug, "x2"); assert.equal(a[0].match, null);
+  const b = readBom("0.1uF 275VAC X2 - 500 nos\n10k 1/4W CFR 5%, 1000 pcs\nLM358 x 25\n2.2uF 250VAC fan regulator capacitor\n\n100 x 7805\nMotor run 10 mfd 440V: 50\nBurg strip 40 pin");
+  assert.deepEqual(b.map((x) => [x.name, x.qty]), [["0.1uF 275VAC X2", "500"], ["10k 1/4W CFR 5%", "1000"], ["LM358", "25"], ["2.2uF 250VAC fan regulator capacitor", ""], ["7805", "100"], ["Motor run 10 mfd 440V", "50"], ["Burg strip 40 pin", ""]]);
+  assert.deepEqual(b.map((x) => x.match?.slug), ["x2", "carbon", undefined, "fan", undefined, "motor-run", "burg-strips"]);
+  assert.deepEqual(readBom("Description\tQty\n7805\t10\nLM317\t20").map((x) => [x.name, x.qty]), [["7805", "10"], ["LM317", "20"]]);
+  assert.deepEqual(readBom("1\tDC link 75uF 700VDC\t4 nos\n2\tWire wound 5W 10R\t200 pcs").map((x) => [x.name, x.qty]), [["DC link 75uF 700VDC", "4"], ["Wire wound 5W 10R", "200"]]);
+  assert.deepEqual(readBom("\n  \n"), []);
+  assert.deepEqual(readBom("Resistor 100k 1/4W 1% MFR qty 2000\nC2 0.47/310 X2 pitch 15   50\nLED driver 12V 2A, 5").map((x) => [x.name, x.qty, x.match?.slug]), [["Resistor 100k 1/4W 1% MFR", "2000", "metal"], ["C2 0.47/310 X2 pitch 15", "50", "x2"], ["LED driver 12V 2A", "5", undefined]]);
+});
+test("every family has notes, a category row and working links", () => {
+  for (const p of products) { assert.equal(notes[p.slug]?.check.length, 3, p.slug); assert.ok(categories.some((k) => k.slug === p.cat && k.jobs.some((j) => j[1] === p.slug)), `${p.slug} has no job`); }
+  assert.deepEqual(Object.keys(notes).filter((k) => !productBy[k]), []);
+  for (const k of categories) for (const [, s] of k.jobs) assert.equal(productBy[s]?.cat, k.slug, s);
+  for (const s of sectors) { assert.ok(circuits[s.slug]); assert.equal(s.needs.length, 3); }
+});

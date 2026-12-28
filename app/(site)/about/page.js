@@ -2,8 +2,9 @@ import Link from "next/link";
 import Band from "@/components/Band";
 import Words from "@/components/Words";
 import { products } from "@/lib/products";
-import { site } from "@/lib/site";
-export const metadata = { title: "About us", description: "SJ IMPEX LLP is a Mumbai components company, established in 2014 and led by Sachin Mehta, with more than 36 years in electronic components, and Dev Mehta.", alternates: { canonical: "/about" } };
+import Img from "@/components/Img";
+import { site, meta } from "@/lib/site";
+export const metadata = meta({ title: "About us", description: "SJ IMPEX LLP is a Mumbai components company, established in 2014. Partners Sachin Mehta, with more than 36 years in the trade, and Dev Mehta run it.", path: "/about", share: "about" });
 const stats = [[36, "+", "years of experience leading the company"], [2014, "", "the year SJ IMPEX was established"], [7, "", "authorised Indian dealerships"], [products.length, "", "product families in the catalogue"]];
 const how = [
   ["We start with the circuit", "A capacitor can match on value and voltage and still be wrong for the job. Ripple current, ambient temperature, pulse stress and lead pitch all decide how long it lasts. So we ask about the working conditions first, and suggest a part second."],
@@ -24,7 +25,7 @@ export default function Page() {
           <p>Alongside these brands we are building our own. Aprica Components covers film capacitors, resistors, IC sockets and burg strips, chosen for the ratings our customers design with. Each capacitor and resistor family has a clear datasheet, and the range is growing.</p></div>
       </section>
       <section className="stats"><dl className="wrap">{stats.map(([n, s, t]) => <div key={t}><dt>{t}</dt><dd><span data-count={n}>{n}</span>{s}</dd></div>)}</dl></section>
-      <section className="wrap how"><div className="stick"><h2>How we work</h2><p>Our customers build equipment that has to run for years. These are the habits that help us support them.</p><img src="/images/cat-resistors.webp" alt="Power resistors on a circuit board" loading="lazy" /></div>
+      <section className="wrap how"><div className="stick"><h2>How we work</h2><p>Our customers build equipment that has to run for years. These are the habits that help us support them.</p><Img name="cat-resistors" size={560} sizes="(max-width:820px) 90vw, 500px" alt="Power resistors on a circuit board" /></div>
         <ul>{how.map(([t, d]) => <li key={t} data-r=""><h3>{t}</h3><p>{d}</p></li>)}</ul></section>
       <section className="creed navy"><div className="wrap"><Words text="Our mission is to give every customer reliable products, responsive service and real technical support, and to build partnerships that last." /></div></section>
       <section className="wrap values">
@@ -34,7 +35,7 @@ export default function Page() {
           <li data-r=""><h3>Built on trust</h3><p>Clear datasheets, named brands and straight answers. If we don’t know something, we say so and find out from the maker.</p></li></ul>
       </section>
       <section className="people crew"><div className="wrap">
-        <div className="frame" data-r="wipe"><img src="/images/partners.webp" alt="Sachin Mehta and Dev Mehta" width="761" height="760" loading="lazy" /></div>
+        <div className="frame" data-r="wipe"><Img name="partners" size={640} sizes="(max-width:820px) 90vw, 580px" alt="Sachin Mehta and Dev Mehta" width="761" height="760" /></div>
         <div><h2>The people you’ll deal with</h2>
           <h3>Sachin Mehta, Partner</h3><p>Sachin leads SJ IMPEX and has more than 36 years in the electronic components industry. He looks after our manufacturer relationships and helps customers identify and source the right parts, including the ones that are hard to find.</p>
           <h3>Dev Mehta, Partner</h3><p>Dev is building the Aprica brand, across components and lighting. He is your contact for quotations, samples and technical questions on <a href={`tel:${site.tel}`}>{site.phone}</a>.</p></div>

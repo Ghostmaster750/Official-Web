@@ -5,3 +5,6 @@ out
 .DS_Store
 *.log
 .env*
+
+# made by scripts/images.mjs on every build
+public/i/

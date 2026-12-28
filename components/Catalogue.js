@@ -1,10 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { categories, brands, sectors, sectorBy } from "@/lib/brands";
+import { categories, brands as every, sectors, sectorBy, inline } from "@/lib/brands";
 import { search } from "@/lib/search";
+import { products } from "@/lib/products";
 import ProductCard from "./ProductCard";
 
+// Only brands with products listed here, so no choice leads to an empty page
+const brands = every.filter((b) => products.some((p) => p.brands.includes(b.slug)));
 const blank = { q: "", category: "", brand: "", industry: "" };
 
 export default function Catalogue() {
@@ -18,9 +21,9 @@ export default function Catalogue() {
     const p = new URLSearchParams(Object.entries(n).filter(([, v]) => v));
     history.replaceState(null, "", `${location.pathname}${p.size ? `?${p}` : ""}`);
   };
-  const { hits, also } = useMemo(() => {
+  const { hits, also, fixed } = useMemo(() => {
     const ok = (p) => (!s.category || p.cat === s.category) && (!s.brand || p.brands.includes(s.brand)) && (!s.industry || p.apps.includes(s.industry));
-    const r = search(s.q); return { hits: r.hits.filter((h) => ok(h.product)), also: r.also.filter(ok) };
+    const r = search(s.q); return { hits: r.hits.filter((h) => ok(h.product)), also: r.also.filter(ok), fixed: r.used !== s.q.toLowerCase().replace(/[µμ]/g, "u") && r.used };
   }, [s]);
   const filtered = Object.values(s).some(Boolean);
   return (
@@ -32,7 +35,8 @@ export default function Catalogue() {
         <select aria-label="Application" value={s.industry} onChange={(e) => set({ industry: e.target.value })}><option value="">All applications</option>{sectors.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</select>
       </div>
       <p className="tally" role="status">
-        {hits.length} {hits.length === 1 ? "product family" : "product families"}{s.industry && sectorBy[s.industry] ? ` for ${sectorBy[s.industry].name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}` : ""}
+        {hits.length} {hits.length === 1 ? "product family" : "product families"}{s.industry && sectorBy[s.industry] ? ` for ${inline(sectorBy[s.industry].name)}` : ""}
+        {fixed && <span>Showing results for “{fixed}”</span>}
         {filtered && <button type="button" className="link" onClick={() => set(blank)}>Clear filters</button>}
       </p>
       {hits.length > 0 && <div className="grid">{hits.map(({ product, rows }) => <ProductCard key={product.slug} p={product} rows={rows} />)}</div>}
