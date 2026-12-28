@@ -1,5 +1,7 @@
 import Link from "next/link";
 import SearchBox from "@/components/SearchBox";
+import HeroParts from "@/components/HeroParts";
+import Route from "@/components/Route";
 import Teardown from "@/components/Teardown";
 import Circuit from "@/components/Circuit";
 import Words from "@/components/Words";
@@ -18,7 +20,7 @@ export default function Home() {
   return (
     <>
       <section className="hero under" data-scrub="top">
-        <Photo name="photo-parts" phone="photo-parts-m" alt="Electrolytic and film capacitors, resistors and IC sockets" eager />
+        <Photo name="photo-parts" phone="photo-parts-m" alt="Electrolytic and film capacitors, resistors and IC sockets" eager /><HeroParts />
         <div className="wrap"><h1><span>The right components</span> <span>for what you</span> <span>build next</span></h1>
           <p className="lead">Seven authorised dealerships and our own Aprica range, backed by people who know the parts. We support your design from first sample to full production.</p>
           <div className="acts"><Link className="btn big" href="/products">Explore products</Link><Link className="btn big line" href="/contact#bom">Send your BOM</Link></div></div>
@@ -64,7 +66,8 @@ export default function Home() {
 
       <section className="bom"><div className="wrap"><h2>Send one list. We’ll quote across every brand.</h2>
         <div><p>Paste the rows from Excel, one part per line, and we’ll read the quantities and match what we can. Or attach the file when you write to us.</p>
-          <div className="acts"><Link className="btn big" href="/contact#bom">Send your BOM</Link><a className="btn big line" href={waLink("Hello, I would like a quotation for:")}>WhatsApp us</a></div></div></div></section>
+          <div className="acts"><Link className="btn big" href="/contact#bom">Send your BOM</Link><a className="btn big line" href={waLink("Hello, I would like a quotation for:")}>WhatsApp us</a></div></div></div>
+        <div className="wrap pic"><Route /></div></section>
     </>
   );
 }

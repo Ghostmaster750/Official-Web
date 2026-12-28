@@ -21,12 +21,14 @@ const main = [
 
 export default function Header({ lighting = false }) {
   const [open, setOpen] = useState(false), [find, setFind] = useState(false), [menu, setMenu] = useState(""), [warm, setWarm] = useState(false);
-  const path = usePathname(), { items } = useEnquiry(), form = lighting ? "/lighting/enquiry" : "/contact";
+  const path = usePathname(), { items, show } = useEnquiry(), form = lighting ? "/lighting/enquiry" : "/contact";
   const shut = () => { setOpen(false); setFind(false); setMenu(""); };
   useEffect(shut, [path]);
   useEffect(() => { const esc = (e) => e.key === "Escape" && shut(); addEventListener("keydown", esc); return () => removeEventListener("keydown", esc); }, []);
   useEffect(() => { if (find) document.querySelector(".findbar input")?.focus(); }, [find]);
   const on = (h) => path === h || path.startsWith(h + "/");
+  // With parts on the list, Enquiry opens the list beside the page. Otherwise it goes to the form.
+  const many = !lighting && items.length > 0, list = (e) => { if (!many || path === form || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); shut(); show(); };
   // On a product page, the WhatsApp message names the product
   const chat = (e) => { const part = /^\/(products|lighting)\/./.test(path) && document.querySelector("h1")?.textContent; e.currentTarget.href = waLink(part ? `Hello, I would like a quotation for ${lighting ? "Aprica " : ""}${part}.` : "Hello, I have an enquiry."); };
   return (
@@ -45,13 +47,13 @@ export default function Header({ lighting = false }) {
             <Link className="cross" href={lighting ? "/" : "/lighting"}>{lighting ? "SJ IMPEX components" : "Aprica Lighting"}</Link>
           </nav>
           {!lighting && <button type="button" className="glass" aria-label="Search products" aria-expanded={find} onClick={() => { setFind(!find); setOpen(false); }}><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M9.5 16a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM14.3 14.3L20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>}
-          <Link className="btn" href={form}>Enquiry{!lighting && items.length > 0 && <b className="count">{items.length}</b>}</Link>
+          <Link className="btn" href={form} onClick={list}>Enquiry{many && <b className="count" key={items.length}>{items.length}</b>}</Link>
           <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => { setOpen(!open); setFind(false); }}>{open ? "Close" : "Menu"}</button>
         </div>
         {find && <div className="findbar"><div className="wrap"><SearchBox examples={["0.1 µF 275 VAC", "10 W wire-wound", "24 pin socket"]} /></div></div>}
       </header>
       {path !== form && <nav className="quick" aria-label="Contact">
-        <a href={`tel:${site.tel}`}>Call</a><a href={waLink()} onClick={chat} target="_blank" rel="noopener">WhatsApp</a><Link href={form}>Enquiry{!lighting && items.length > 0 && <b className="count">{items.length}</b>}</Link>
+        <a href={`tel:${site.tel}`}>Call</a><a href={waLink()} onClick={chat} target="_blank" rel="noopener">WhatsApp</a><Link href={form} onClick={list}>Enquiry{many && <b className="count" key={items.length}>{items.length}</b>}</Link>
       </nav>}
     </>
   );

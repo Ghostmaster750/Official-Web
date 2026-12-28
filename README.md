@@ -32,6 +32,11 @@ Visitors can paste rows from Excel into the form. `lib/bom.js` reads the quantit
 | Lights | `lib/lighting.js` |
 | Circuit diagrams | `lib/circuits.js` |
 | 3D capacitor wording | `components/Teardown.js` |
+| Oscilloscope traces ("See what it does") | `lib/scopes.js` |
+| 3D models of the Aprica parts | `lib/part3d.js`. Sizes come from `lib/products.js` |
+| Names on the home photo | `components/HeroParts.js` |
+| Picture of makers running into one quotation | `components/Route.js`. Makers come from `lib/brands.js` |
+| Light colour switch | `components/LightColour.js` |
 | Colours and layout | `app/globals.css` |
 | Photos and logos | `public/images` and `public/brands`, keeping the same file name |
 

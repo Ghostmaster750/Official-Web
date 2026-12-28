@@ -3,6 +3,7 @@ import Link from "next/link";
 import { dealers, imports } from "@/lib/brands";
 import { products } from "@/lib/products";
 import Img from "@/components/Img";
+import Route from "@/components/Route";
 import { meta } from "@/lib/site";
 export const metadata = meta({ title: "Authorised dealerships in Mumbai", description: "SJ IMPEX is an authorised distributor for Keltron, Desai Electronics (DEC), Elcon India, GPEL, Kusum Enterprises, Thakor and Jimcap, in Mumbai.", path: "/dealerships", share: "dealerships" });
 const Row = ({ b }) => (
@@ -19,6 +20,7 @@ export default function Page() {
       <p>We import and supply these brands. They are not authorised dealerships.</p>
       <ul className="brandlist">{imports.map((b) => <Row key={b.slug} b={b} />)}</ul>
       <div className="acts"><Link className="btn big" href="/contact">Request a quote</Link><a className="btn big ghost" href="/datasheets/sj-impex-line-card.pdf">Line card (PDF)</a></div>
-    </div></>
+    </div>
+    <section className="bom"><div className="wrap pic"><h2>One enquiry reaches every brand</h2><Route /></div></section></>
   );
 }

@@ -21,4 +21,4 @@ export default function Guide({ slug, children }) {
   );
 }
 // A comparison or reference table inside a guide
-export const Table = ({ head, rows, note }) => <><div className="scroll"><table className="wraps"><thead><tr>{head.map((h, i) => (h ? <th key={i} scope="col">{h}</th> : <td key={i} />))}</tr></thead><tbody>{rows.map((r, k) => <tr key={k}>{r.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody></table></div>{note && <p className="fine">{note}</p>}</>;
+export const Table = ({ head, rows, note }) => <><div className="scroll" tabIndex={0} role="region" aria-label={`Table: ${head.filter(Boolean).join(", ")}`}><table className="wraps"><thead><tr>{head.map((h, i) => (h ? <th key={i} scope="col">{h}</th> : <td key={i} />))}</tr></thead><tbody>{rows.map((r, k) => <tr key={k}>{r.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody></table></div>{note && <p className="fine">{note}</p>}</>;

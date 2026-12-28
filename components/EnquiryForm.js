@@ -1,13 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { line, LONG } from "@/lib/enquiry";
 import { site, waLink } from "@/lib/site";
 import { lights } from "@/lib/lighting";
 import { readBom } from "@/lib/bom";
 import { useEnquiry } from "./Enquiry";
-
-const line = (i) => `${i.name}${i.detail ? `, ${i.detail}` : ""}${i.qty ? `: ${i.qty}` : ""}`;
-const LONG = 1900; // some email apps cut off links longer than this
 
 export default function EnquiryForm({ lighting = false }) {
   const { items, add, remove, setQty, clear } = useEnquiry();

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { circuits } from "@/lib/circuits";
 import { sectors, inline } from "@/lib/brands";
 import Img from "./Img";
+import Scope from "./Scope";
+import { scopes } from "@/lib/scopes";
 import { productBy } from "@/lib/products";
 
 const W = { b: 150, bp: 150, s: 96, r: 128 }, GAP = 26, A = 74, B = 206;
@@ -36,9 +38,10 @@ export default function Circuit({ start = "solar", only = false }) {
               <circle className="halo" r="40" /><circle r="34" /><Sym part={c.p} s={c.k === "s"} /></g>
           ))}
         </svg></div>
-        <div className="picked" key={at}>
+        <div className={`picked${scopes[cur.p] ? "" : " noscope"}`} key={at}>
           <span className="tile"><Img name={p.img} size={200} width="220" height="220" /></span>
           <div><h3>{p.name}</h3><p>{cur.why}</p><p className="links"><Link href={`/products/${p.slug}`}>See the part</Link>{!only && <Link href={`/applications/${sec}`}>All parts for {inline(info.name)}</Link>}</p></div>
+          {scopes[cur.p] && <Scope slug={cur.p} compact />}
         </div>
       </div>
       <p className="fine">Simplified diagrams. Select a gold symbol to see the part.</p>
