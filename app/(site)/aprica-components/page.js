@@ -7,7 +7,7 @@ import Photo from "@/components/Photo";
 import { apricaRange, span, sheetsOf } from "@/lib/products";
 import { meta } from "@/lib/site";
 export const metadata = meta({ title: "Aprica film capacitors, resistors and IC sockets", description: "Aprica Components: DC-link, AC filter, X2, fan regulator and polyester capacitors, resistors, IC sockets and burg strips, with drawings and datasheets.", path: "/aprica-components", share: "aprica-components" });
-const groups = [["Film capacitors", ["dc-link", "ac-film", "x2", "fan", "polyester", "film"]], ["Resistors", ["carbon", "wire"]], ["Sockets and headers", ["socket", "right-angle-ic-sockets", "burg-strips"]]];
+const groups = [["Film capacitors", ["dc-link", "ac-film", "x2", "fan", "polyester", "film"]], ["Resistors", ["carbon", "wire", "smd-resistor"]], ["Sockets and headers", ["socket", "right-angle-ic-sockets", "burg-strips"]]];
 export default function Page() {
   return (
     <>

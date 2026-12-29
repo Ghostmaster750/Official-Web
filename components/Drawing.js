@@ -40,6 +40,26 @@ export default function Drawing({ shape, d, label }) {
       </svg>
     );
   }
+  if (shape === "chip") { // top, side and underside
+    const { L, W, t, a, b } = d, u = L / 24, x = u * 3, y = u * 13, xb = x + L + u * 17, yt = y + W + u * 14, n = Math.min(W * 0.13, 0.3), q = a * 0.52, c = Math.min(t * 0.1, 0.05);
+    const end = (s) => { const X = (v) => (s ? x + L - v : x + v); return `M${X(0)} ${y}H${X(q)}V${y + n}H${X(a)}V${y + W - n}H${X(q)}V${y + W}H${X(0)}Z`; };
+    const side = (s) => { const X = (v) => (s ? x + L - v : x + v); return `M${X(a)} ${yt + c}V${yt}H${X(0)}V${yt + t}H${X(b)}V${yt + t - c}H${X(c)}V${yt + c}Z`; };
+    return (
+      <svg className="drawing" viewBox={`0 0 ${xb + L + u * 3} ${yt + t + u * 8}`} role="img" aria-label={`${label}: length ${L}, width ${W}, thickness ${t} mm. Terminations ${a} mm long on the top and ${b} mm on the underside.`}>
+        <g className="part" strokeWidth={u * 0.18}>
+          <rect x={x} y={y} width={L} height={W} /><path className="cap" d={end(0)} /><path className="cap" d={end(1)} /><rect className="film" x={x + a} y={y} width={L - 2 * a} height={W} />
+          <rect x={x + c} y={yt + c} width={L - 2 * c} height={t - 2 * c} /><path className="cap" d={side(0)} /><path className="cap" d={side(1)} /><rect className="film" x={x + a} y={yt - c * 0.6} width={L - 2 * a} height={c * 1.6} />
+          <rect x={xb} y={y} width={L} height={W} /><rect className="cap" x={xb} y={y} width={b} height={W} /><rect className="cap" x={xb + L - b} y={y} width={b} height={W} />
+        </g>
+        <Dim a={[x, y]} b={[x + L, y]} off={-u * 7} label={f1(L)} u={u * 0.6} />
+        <Dim a={[x, y]} b={[x + a, y]} off={-u * 2} label={f1(a)} u={u * 0.6} />
+        <Dim a={[x + L, y]} b={[x + L, y + W]} off={u * 2} label={f1(W)} u={u * 0.6} vertical />
+        <Dim a={[x + L, yt]} b={[x + L, yt + t]} off={u * 2} label={f1(t)} u={u * 0.6} vertical />
+        <Dim a={[xb, y]} b={[xb + b, y]} off={-u * 2} label={f1(b)} u={u * 0.6} />
+        {[["Top", x, y + W], ["Underside", xb, y + W], ["Side", x, yt + t]].map(([w, h, v]) => <text key={w} className="dimt" x={h + L / 2} y={v + u * 4} fontSize={u * 2.1} textAnchor="middle">{w}</text>)}
+      </svg>
+    );
+  }
   const { L, T, H, P, P2, D } = d;
   const u = (L + T + Math.max(H, L * 0.6)) / 62;
   const lead = Math.max(H * 0.34, u * 7), gap = u * 15;

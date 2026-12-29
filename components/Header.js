@@ -9,13 +9,13 @@ import Img from "./Img";
 import SearchBox from "./SearchBox";
 
 const light = [["/lighting#range", "Range"], ["/lighting#unimatrix", "UniMatrix"], ["/lighting#savings", "Savings calculator"]];
-const aprica = [["dc-link", "DC-link capacitors"], ["ac-film", "AC filter capacitors"], ["x2", "X2 suppression capacitors"], ["fan", "Metallised polypropylene safety film capacitors (for fan regulators)"], ["wire", "Wire-wound resistors"], ["socket", "Round-pin IC sockets"]];
+const aprica = [["dc-link", "DC-link capacitors"], ["ac-film", "AC filter capacitors"], ["x2", "X2 suppression capacitors"], ["fan", "Metallised polypropylene safety film capacitors (for fan regulators)"], ["wire", "Wire-wound resistors"], ["smd-resistor", "SMD chip resistors"], ["socket", "Round-pin IC sockets"]];
 // Menu pictures load once someone reaches for the header, not on every page view.
 const tiles = (list, warm) => list.map(([href, name, img]) => <li key={href}><Link href={href} prefetch={false}><span className="tile">{warm && <Img name={img} size={150} width="150" height="150" />}</span>{name}</Link></li>);
 const main = [
   { h: "/products", t: "Products", menu: (warm) => <ul className="pics6 five">{tiles(categories.map((c) => [`/products/${c.slug}`, c.name, c.img]), warm)}</ul> },
   { h: "/dealerships", t: "Dealerships", menu: (warm) => <ul className="logos7">{dealers.map((b) => <li key={b.slug}><Link href={`/dealerships/${b.slug}`} prefetch={false} aria-label={b.name}>{warm && <Img name={`logo-${b.logo}`} size={164} />}</Link></li>)}</ul> },
-  { h: "/aprica-components", t: "Aprica Components", menu: (warm) => <ul className="pics6">{tiles(aprica.map(([s, t]) => [`/products/${s}`, t, s]), warm)}</ul> },
+  { h: "/aprica-components", t: "Aprica Components", menu: (warm) => <ul className="pics6 seven">{tiles(aprica.map(([s, t]) => [`/products/${s}`, t, s]), warm)}</ul> },
   { h: "/applications", t: "Applications" }, { h: "/tools", t: "Tools", also: "/guides" }, { h: "/about", t: "About" }, { h: "/contact", t: "Contact", phone: true }, // the Enquiry button covers Contact on wide screens
 ];
 
