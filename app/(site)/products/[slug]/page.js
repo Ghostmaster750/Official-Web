@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products, productBy, table, span, nameOf, itemOf } from "@/lib/products";
+import { products, productBy, table, span, nameOf, itemOf, sheetsOf } from "@/lib/products";
 import { brandBy, catBy, categories, sectorBy, listed } from "@/lib/brands";
 import { notes } from "@/lib/notes";
 import { helpLink } from "@/lib/guides";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
   const makers = p.brands.map((b) => brandBy[b]), own = p.brands.includes("aprica"), full = `${nameOf(p)}: ${span(p)}`;
   return meta({
     title: own && span(p) && full.length <= 58 ? full : `${nameOf(p)} from ${listed(makers.map((b) => b.name))}`,
-    description: `${p.text} ${own ? `${span(p) ? `${span(p)}. ` : ""}From Aprica Components, Mumbai.` : makers.some((b) => b.type === "dealer") ? `${makers.find((b) => b.type === "dealer").name} distributor in Mumbai. Send a rating or part number for a quote.` : `${makers[0].name} parts from SJ IMPEX, Mumbai. Send a part number for a quote.`}`,
+    description: `${p.text} ${own ? `${span(p) ? `${span(p)}. ` : ""}From Aprica Components, Mumbai.` : makers.some((b) => b.type === "dealer") ? `${makers.find((b) => b.type === "dealer").name} distributor in Mumbai. Send a rating or part number for a quote.` : `${makers[0].name} parts from SJ Impex, Mumbai. Send a part number for a quote.`}`,
     path: `/products/${slug}`, share: slug,
   });
 }
@@ -47,7 +47,7 @@ function Product({ p }) {
   const t = table(p), aprica = p.brands.includes("aprica"), n = notes[p.slug], cat = catBy[p.cat];
   const near = products.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 4);
   const parts = [scopes[p.slug] && ["does", "What it does"], t && ["ratings", p.pins ? "Versions" : "Ratings"], ["check", "What to check"], p.specs && ["specs", "Specifications"]].filter(Boolean);
-  const pics = [...new Set([p.img, ...(p.rows || []).map((r) => r.img).filter(Boolean)])];
+  const sheets = sheetsOf(p), pics = [...new Set([p.img, ...(p.rows || []).map((r) => r.img).filter(Boolean)])];
   return (
     <article className="wrap page item">
       <SubNav name={nameOf(p)} links={parts} item={itemOf(p)} />
@@ -57,10 +57,11 @@ function Product({ p }) {
         <div>
           <h1>{p.name}</h1>
           <p className="lead">{p.text}</p>
-          <ul className="made" aria-label="Available from">{p.brands.map((b) => <li key={b}><Link href={b === "aprica" ? "/aprica-components" : `/dealerships/${b}`}>{b === "aprica" ? <img src="/aprica.svg" alt="Aprica Components" width="104" height="28" loading="lazy" /> : <Img name={`logo-${brandBy[b].logo}`} size={120} alt={brandBy[b].name} />}</Link></li>)}</ul>
+          <ul className="made" aria-label="Available from">{p.brands.map((b) => <li key={b}><Link href={b === "aprica" ? "/aprica-components" : `/dealerships/${b}`}>{b === "aprica" ? <img src="/aprica.svg" alt="Aprica Components" width="112" height="32" loading="lazy" /> : <Img name={`logo-${brandBy[b].logo}`} size={120} alt={brandBy[b].name} />}</Link></li>)}</ul>
           <h2 className="mini">Tell us</h2>
           <ul className="ask">{p.ask.map((a) => <li key={a}>{a}</li>)}</ul>
-          <div className="acts"><AddButton className="btn big" item={itemOf(p)} /><AskWhatsApp name={`${aprica ? "Aprica " : ""}${p.name}`} />{p.sheet && <a className="btn big ghost" href={`/datasheets/aprica-${p.slug}.pdf`}>Datasheet (PDF)</a>}</div>
+          <div className="acts"><AddButton className="btn big" item={itemOf(p)} /><AskWhatsApp name={`${aprica ? "Aprica " : ""}${p.name}`} />{sheets.length === 1 && <a className="btn big ghost" href={sheets[0][1]}>Datasheet (PDF)</a>}</div>
+          {sheets.length > 1 && <p className="pdfs"><b>Datasheets (PDF)</b>{sheets.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</p>}
           <p className="fine">Photos are for reference. Appearance varies by brand and series.</p>
         </div>
       </div>

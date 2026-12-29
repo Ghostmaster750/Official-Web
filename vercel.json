@@ -91,6 +91,81 @@
       "source": "/products/metallised-film",
       "destination": "/products",
       "permanent": true
+    },
+    {
+      "source": "/datasheets/sj-impex-line-card.pdf",
+      "destination": "/SJ-Impex-LLP-product-list.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-:slug(dc-link|ac-film).pdf",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-x2.pdf",
+      "destination": "/datasheets/Aprica-X2-suppression-capacitor-310V-AC.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-fan.pdf",
+      "destination": "/datasheets/Aprica-fan-regulator-capacitor-250V-AC.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-film.pdf",
+      "destination": "/datasheets/Aprica-mini-box-capacitor-100V-DC.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-polyester.pdf",
+      "destination": "/datasheets/Aprica-polyester-film-capacitor.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-carbon.pdf",
+      "destination": "/datasheets/Aprica-carbon-film-resistors.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-wire.pdf",
+      "destination": "/datasheets/Aprica-wire-wound-resistors.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-lighting-street.pdf",
+      "destination": "/datasheets/Aprica-street-lights.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-lighting-flood.pdf",
+      "destination": "/datasheets/Aprica-flood-lights.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-lighting-high-bay.pdf",
+      "destination": "/datasheets/Aprica-high-bay-lights.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheets/aprica-lighting-panel.pdf",
+      "destination": "/datasheets/Aprica-panel-lights.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheet/line-card",
+      "destination": "/SJ-Impex-LLP-product-list.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/datasheet/lighting-:slug(street|flood|high-bay|panel)",
+      "destination": "/lighting/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/datasheet/:slug",
+      "destination": "/products/:slug",
+      "permanent": true
     }
   ],
   "headers": [
@@ -138,6 +213,15 @@
       ]
     },
     {
+      "source": "/(.*).pdf",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/(.*).svg",
       "headers": [
         {
@@ -152,15 +236,6 @@
         {
           "key": "Content-Type",
           "value": "text/vcard; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/datasheet/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
         }
       ]
     }

@@ -75,9 +75,9 @@ export default function EnquiryForm({ lighting = false }) {
           </>) : <p>Nothing added yet. Paste a parts list, add parts from the catalogue, or write what you need below.</p>}
           <details className="paste" id="bom">
             <summary>Paste a parts list</summary>
-            <label>Copy the rows from Excel or your BOM, one part per line<textarea rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={"0.1 µF 275 VAC X2, 500\n10k 1/4 W 5%, 1000\nBC547, 200"} /></label>
+            <label>Copy the rows from Excel or your bill of materials, one part per line<textarea rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={"0.1 µF 275 V AC X2, 500\n10k 1/4 W 5%, 1000\nBC547, 200"} /></label>
             {rows.length > 0 && <p role="status">{rows.length} {rows.length === 1 ? "line" : "lines"} read{known === rows.length ? ", all matched to our catalogue." : known ? `, ${known} matched to our catalogue. We’ll check the rest with our dealerships.` : ". We’ll check them with our dealerships."}</p>}
-            <button type="button" className="btn" disabled={!rows.length} onClick={addRows}>Add to list</button>
+            <button type="button" className="btn navy" disabled={!rows.length} onClick={addRows}>Add to list</button>
           </details>
         </fieldset>
       )}
@@ -100,7 +100,7 @@ export default function EnquiryForm({ lighting = false }) {
         <button className="btn big">Send by email</button>
         <button type="button" className="btn big ghost" onClick={() => send("wa")}>Send on WhatsApp</button>
       </div>
-      <p className="fine">Your email app or WhatsApp opens with the enquiry typed in. {lighting ? "Attach your site plan or photos" : "Attach a drawing or your BOM file"} there, then press send.</p>
+      <p className="fine">Your email app or WhatsApp opens with the enquiry typed in. {lighting ? "Attach your site plan or photos" : "Attach a drawing or your parts list"} there, then press send.</p>
       {sent && <p className="after" role="status">{long ? "Your list is long, so we copied it. Paste it into the message before you send it." : sent === "wa" ? "WhatsApp should have opened." : "Your email app should have opened."} If {long ? "nothing opened" : "it didn’t"}, <button type="button" className="link" onClick={copy}>{copied ? "copied" : "copy the enquiry"}</button> and send it to <a href={`mailto:${site.email}`}>{site.email}</a>, or call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p>}
     </form>
   );

@@ -12,9 +12,9 @@ import { dealers, imports } from "@/lib/brands";
 import { products } from "@/lib/products";
 import { waLink, meta } from "@/lib/site";
 
-export const metadata = meta({ absolute: "SJ IMPEX LLP | Passive electronic components, Mumbai", description: "Authorised distributor for seven Indian component makers, with its own Aprica Components range. Capacitors, resistors, IC sockets and diodes, from Mumbai.", path: "/", share: "home" });
-const cards = [["capacitors", "Capacitors", "Film, electrolytic, ceramic, motor and supercapacitors", "cat-capacitors", 1], ["resistors", "Resistors", "Carbon, metal film, wire-wound, fusible and chip", "cat-resistors", 1], ["connectors", "IC sockets and headers", "Round-pin sockets and burg strips", "cat-connectors", 1], ["controls", "Potentiometers and presets", "Rotary and trimming", "potentiometer"], ["semiconductors", "Diodes and rectifiers", "SMD diodes, bridges and TVS", "bridge"]];
-const path = [["Design", "Tell us the voltage, ripple, temperature and board space. We’ll suggest ratings and send the datasheet, so your layout can move ahead."], ["Sample", "Try the part in your own circuit. We supply prototype quantities, so you can prove the design before you commit."], ["Quote", "Send one bill of materials. We’ll price it across every brand we handle, and name any alternative clearly for you to approve."], ["Production", "Move to repeat orders with the same contact and the same agreed parts. As your volumes grow, we plan the supply with you."]];
+export const metadata = meta({ absolute: "SJ Impex | Passive electronic components, Mumbai", description: "Authorised distributor for seven Indian component makers, with its own Aprica Components range. Capacitors, resistors, IC sockets and diodes, from Mumbai.", path: "/", share: "home" });
+const cards = [["capacitors", "Capacitors", "Film, electrolytic, ceramic, motor and supercapacitors", "cat-capacitors", 1], ["resistors", "Resistors", "Carbon, metal film, wire-wound, fusible and chip", "cat-resistors", 1], ["connectors", "IC sockets and headers", "Round-pin sockets and burg strips (pin headers)", "cat-connectors", 1], ["controls", "Potentiometers and presets", "Rotary and trimming", "potentiometer"], ["semiconductors", "Diodes and rectifiers", "SMD diodes, bridges and TVS", "bridge"]];
+const path = [["Design", "Tell us the voltage, ripple, temperature and board space. We’ll suggest ratings and send the datasheet, so your layout can move ahead."], ["Sample", "Try the part in your own circuit. We supply prototype quantities, so you can prove the design before you commit."], ["Quote", "Send one parts list. We’ll price it across every brand we handle, and name any alternative clearly for you to approve."], ["Production", "Move to repeat orders with the same contact and the same agreed parts. As your volumes grow, we plan the supply with you."]];
 
 export default function Home() {
   return (
@@ -23,7 +23,7 @@ export default function Home() {
         <Photo name="photo-parts" phone="photo-parts-m" alt="Electrolytic and film capacitors, resistors and IC sockets" eager /><HeroParts />
         <div className="wrap"><h1><span>The right components</span> <span>for what you</span> <span>build next</span></h1>
           <p className="lead">Seven authorised dealerships and our own Aprica range, backed by people who know the parts. We support your design from first sample to full production.</p>
-          <div className="acts"><Link className="btn big" href="/products">Explore products</Link><Link className="btn big line" href="/contact#bom">Send your BOM</Link></div></div>
+          <div className="acts"><Link className="btn big" href="/products">Explore products</Link><Link className="btn big line" href="/contact#bom">Send your list</Link></div></div>
       </section>
 
       <section className="dealers" aria-label="Authorised dealerships">
@@ -37,7 +37,7 @@ export default function Home() {
       <Teardown />
 
       <section className="wrap cats">
-        <div className="top"><h2 data-r="">Capacitors, resistors and more, from one source</h2><div className="seek"><SearchBox examples={["0.1 µF 275 VAC", "10 W wire-wound"]} /></div></div>
+        <div className="top"><h2 data-r="">Capacitors, resistors and more, from one source</h2><div className="seek"><SearchBox examples={["0.1 µF 275 V AC", "10 W wire-wound"]} /></div></div>
         <div className="bento">{cards.map(([s, t, d, img, photo], i) => <Link key={s} href={`/products/${s}`} className={photo ? "card photo" : "card"} data-r="wipe" style={{ "--d": `${(i % 3) * 90}ms` }}><Img name={img} size={500} sizes={photo ? "(max-width:820px) 90vw, 460px" : "(max-width:820px) 160px, 270px"} /><span><b>{t}</b><small>{d}</small><em>{products.filter((p) => p.cat === s).length} families</em></span></Link>)}</div>
       </section>
 
@@ -53,20 +53,20 @@ export default function Home() {
       </div></section>
 
       <section className="people"><div className="wrap">
-        <div className="frame" data-r="wipe"><Img name="partners" size={640} sizes="(max-width:820px) 90vw, 580px" alt="Sachin Mehta and Dev Mehta, partners at SJ IMPEX LLP" width="761" height="760" /></div>
+        <div className="frame" data-r="wipe"><Img name="partners" size={640} sizes="(max-width:820px) 90vw, 580px" alt="Sachin Mehta and Dev Mehta, partners at SJ Impex" width="761" height="760" /></div>
         <div><p className="big"><span data-count="36">36</span>+ years</p><h2>of component experience behind every answer</h2>
-          <p>Sachin Mehta has spent more than 36 years in the electronic components industry. He leads SJ IMPEX with Dev Mehta, who is building Aprica into a components brand that engineers can rely on. When you call us, you speak to the people who run the company.</p>
+          <p>Sachin Mehta has spent more than 36 years in the electronic components industry. He leads SJ Impex with Dev Mehta, who is building Aprica into a components brand that engineers can rely on. When you call us, you speak to the people who run the company.</p>
           <Link className="btn navy" href="/about">Read our story</Link></div>
       </div></section>
 
       <section className="glow under-img" data-scrub=""><Photo name="photo-highbay" alt="LED high bay light in a factory" /><i aria-hidden="true" />
-        <div className="wrap"><h2 className="lockup"><img src="/aprica-white.svg" alt="Aprica" width="220" height="58" loading="lazy" /><span>Lighting</span></h2>
+        <div className="wrap"><h2 className="lockup"><img src="/aprica-lighting-white.svg" alt="Aprica Lighting" width="430" height="57" loading="lazy" /></h2>
           <p>Our separate lighting business makes LED street, flood, high bay and panel lights in India, built around the UniMatrix array.</p>
           <Link className="btn ice" href="/lighting">Visit Aprica Lighting</Link></div></section>
 
       <section className="bom"><div className="wrap"><h2>Send one list. We’ll quote across every brand.</h2>
         <div><p>Paste the rows from Excel, one part per line, and we’ll read the quantities and match what we can. Or attach the file when you write to us.</p>
-          <div className="acts"><Link className="btn big" href="/contact#bom">Send your BOM</Link><a className="btn big line" href={waLink("Hello, I would like a quotation for:")}>WhatsApp us</a></div></div></div>
+          <div className="acts"><Link className="btn big" href="/contact#bom">Send your list</Link><a className="btn big line" href={waLink("Hello, I would like a quotation for:")}>WhatsApp us</a></div></div></div>
         <div className="wrap pic"><Route /></div></section>
     </>
   );

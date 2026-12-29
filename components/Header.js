@@ -36,21 +36,21 @@ export default function Header({ lighting = false }) {
       <header className={`head${open || find || menu ? " busy" : ""}`} onMouseLeave={() => setMenu("")} onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)}>
         <a className="skip" href="#main">Skip to content</a>
         <div className="wrap bar">
-          {lighting ? <Link href="/lighting" className="logo lockup" aria-label="Aprica Lighting home"><img src="/aprica-white.svg" alt="Aprica" width="116" height="31" /><span>Lighting</span></Link>
-            : <Link href="/" className="logo" aria-label="SJ IMPEX LLP home"><img src="/sj-gold-white.svg" alt="SJ IMPEX LLP" width="196" height="33" /></Link>}
+          {lighting ? <Link href="/lighting" className="logo" aria-label="Aprica Lighting home"><img className="side" src="/aprica-lighting-white.svg" alt="Aprica Lighting" width="212" height="28" /><img className="stack" src="/aprica-lighting-stacked-white.svg" alt="Aprica Lighting" width="112" height="34" /></Link>
+            : <Link href="/" className="logo" aria-label="SJ Impex home"><img src="/sj-gold-white.svg" alt="SJ Impex LLP" width="196" height="33" /></Link>}
           <nav id="nav" className={open ? "open" : ""} aria-label="Main">
             <ul>{lighting ? light.map(([h, t]) => <li key={h}><Link href={h} onClick={shut}>{t}</Link></li>)
               : main.map((m) => <li key={m.h} onMouseEnter={() => matchMedia("(hover:hover)").matches && setMenu(m.menu ? m.h : "")} className={`${menu === m.h ? "show" : ""}${m.phone ? " phone" : ""}`}>
                 <Link href={m.h} aria-current={on(m.h) || (m.also && on(m.also)) ? "page" : undefined} onClick={shut}>{m.t}</Link>
                 {m.menu && <><button type="button" className="more" aria-expanded={menu === m.h} aria-label={`${m.t} menu`} onClick={() => setMenu(menu === m.h ? "" : m.h)}><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></button>
                   <div className="mega" onClick={(e) => e.target.closest("a") && shut()}><div className="wrap">{m.menu(warm)}</div></div></>}</li>)}</ul>
-            <Link className="cross" href={lighting ? "/" : "/lighting"}>{lighting ? "SJ IMPEX components" : "Aprica Lighting"}</Link>
+            <Link className="cross" href={lighting ? "/" : "/lighting"}>{lighting ? "SJ Impex components" : "Aprica Lighting"}</Link>
           </nav>
           {!lighting && <button type="button" className="glass" aria-label="Search products" aria-expanded={find} onClick={() => { setFind(!find); setOpen(false); }}><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M9.5 16a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM14.3 14.3L20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>}
-          <Link className="btn" href={form} onClick={list}>Enquiry{many && <b className="count" key={items.length}>{items.length}</b>}</Link>
+          <Link className="btn line" href={form} onClick={list}>Enquiry{many && <b className="count" key={items.length}>{items.length}</b>}</Link>
           <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => { setOpen(!open); setFind(false); }}>{open ? "Close" : "Menu"}</button>
         </div>
-        {find && <div className="findbar"><div className="wrap"><SearchBox examples={["0.1 µF 275 VAC", "10 W wire-wound", "24 pin socket"]} /></div></div>}
+        {find && <div className="findbar"><div className="wrap"><SearchBox examples={["0.1 µF 275 V AC", "10 W wire-wound", "24 pin socket"]} /></div></div>}
       </header>
       {path !== form && <nav className="quick" aria-label="Contact">
         <a href={`tel:${site.tel}`}>Call</a><a href={waLink()} onClick={chat} target="_blank" rel="noopener">WhatsApp</a><Link href={form} onClick={list}>Enquiry{many && <b className="count" key={items.length}>{items.length}</b>}</Link>

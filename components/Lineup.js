@@ -16,8 +16,8 @@ export default function Lineup() {
               <rect className="hit" x={x - 2} y="0" width={w + 4} height="80" />
               <rect className="body" x={ox} y={y} width={L} height={H} rx={p.shape === "dip" ? 2.6 : 0.8} />
               <path className="leg" d={`M${lx} ${base}v7M${lx + P} ${base}v7`} strokeWidth={Math.max(D, 0.6)} />
-              <text x={cx} y="69" textAnchor="middle">{r.label.split(" ").slice(0, 2).join(" ")} </text>
-              <text className="sub" x={cx} y="74.2" textAnchor="middle">{r.label.split(" ").slice(2).join(" ")}</text>
+              <text x={cx} y="69" textAnchor="middle">{r.s.uf} µF </text>
+              <text className="sub" x={cx} y="74.2" textAnchor="middle">{r.s.v} V {r.s.t}</text>
             </Link>
           );
         })}

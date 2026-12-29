@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Img from "./Img";
 
 const steps = [
-  { h: "Inside our 75 µF capacitor", p: "Scroll to take one apart. This is our 700 VDC DC-link part, modelled at its real proportions." },
-  { h: "A case that resists flame", p: "The PBT case and epoxy fill use UL94 V-0 grade materials. Together they seal the winding and keep the body rigid on the board." },
+  { h: "Inside our 75 µF capacitor", p: "Scroll to take one apart. This is our DC-link part, rated 700 V DC and modelled at its real proportions." },
+  { h: "A case that resists flame", p: "The PBT case and epoxy fill use UL94 V‑0 grade materials. Together they seal the winding and keep the body rigid on the board." },
   { h: "Film that heals itself", p: "Inside is a winding of metallised polypropylene. If a weak spot breaks down, the thin metal around it clears and the capacitor keeps working." },
   { h: "Four leads, firmly planted", p: "Tinned copper leads, 1.2 mm thick, on a 52.5 by 20.3 mm pattern. Four contact points share the current and support the weight." },
   { h: "57.5 × 35 × 50 mm", p: "Rated from −40 to +85 °C, with a dissipation factor of 0.0020 or less at 1 kHz.", end: true },
@@ -95,9 +95,9 @@ export default function Teardown() {
   }, []);
   return (
     <section className={`teardown ${state}`} ref={host} aria-label="Inside an Aprica DC-link capacitor">
-      <div className="pin"><canvas ref={canvas} aria-hidden="true" />{state === "flat" && <Img className="flatpic" name="dc-link" size={460} alt="Aprica 75 µF 700 VDC capacitor" />}
+      <div className="pin"><canvas ref={canvas} aria-hidden="true" />{state === "flat" && <Img className="flatpic" name="dc-link" size={460} alt="Aprica 75 µF, 700 V DC capacitor" />}
         <div className="wrap"><div className="steps">{steps.map((s, i) => (
-          <article key={s.h} className={i === at ? "on" : i < at ? "gone" : ""}><h2>{s.h}</h2><p>{s.p}</p>{s.end && <div className="acts"><Link className="btn" href={`/products/dc-link?rating=${encodeURIComponent("75 µF 700 VDC")}`}>See ratings and drawings</Link><Link className="btn line" href="/aprica-components">All Aprica Components</Link></div>}</article>
+          <article key={s.h} className={i === at ? "on" : i < at ? "gone" : ""}><h2>{s.h}</h2><p>{s.p}</p>{s.end && <div className="acts"><Link className="btn" href={`/products/dc-link?rating=${encodeURIComponent("75 µF, 700 V DC")}`}>See ratings and drawings</Link><Link className="btn line" href="/aprica-components">All Aprica Components</Link></div>}</article>
         ))}</div></div>
         <span className="rail" aria-hidden="true" /><p className="wrap fine">Simplified model of the construction.</p></div>
     </section>

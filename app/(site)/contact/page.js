@@ -1,6 +1,6 @@
 import EnquiryForm from "@/components/EnquiryForm";
 import { site, waLink, meta } from "@/lib/site";
-export const metadata = meta({ title: "Contact and enquiries", description: "Send SJ IMPEX your part numbers or paste a bill of materials for a quotation. Call or WhatsApp +91 97693 54250, or visit us at Grant Road East, Mumbai.", path: "/contact", share: "contact" });
+export const metadata = meta({ title: "Contact and enquiries", description: "Send SJ Impex your part numbers or paste a parts list for a quotation. Call or WhatsApp +91 97693 54250, or visit us at Grant Road East, Mumbai.", path: "/contact", share: "contact" });
 export default function Page() {
   return (
     <div className="wrap page contact">

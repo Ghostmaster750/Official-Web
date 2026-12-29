@@ -12,7 +12,7 @@ export default function Jobs({ rows, logos = true }) {
         <p className="job">{job}</p>
         <span className="sig"><ScopeMini slug={p.slug} /></span>
         <p className="fam"><Link href={`/products/${p.slug}`}>{p.name}</Link><small>{span(p) || "From the maker’s catalogue"}</small></p>
-        {logos && <span className="from">{p.brands.map((b) => (b === "aprica" ? <img key={b} src="/aprica.svg" alt="Aprica Components" width="86" height="23" loading="lazy" /> : <Img key={b} name={`logo-${brandBy[b].logo}`} size={110} alt={brandBy[b].name} />))}</span>}
+        {logos && <span className="from">{p.brands.map((b) => (b === "aprica" ? <img key={b} src="/aprica.svg" alt="Aprica Components" width="100" height="29" loading="lazy" /> : <Img key={b} name={`logo-${brandBy[b].logo}`} size={110} alt={brandBy[b].name} />))}</span>}
       </li>
     ))}</ul>
   );

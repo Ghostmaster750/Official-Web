@@ -1,5 +1,5 @@
 import { site, meta } from "@/lib/site";
-export const metadata = meta({ title: "Privacy", description: "What SJ IMPEX LLP receives when you send an enquiry, how it is used, and what this website keeps in your browser.", path: "/privacy" });
+export const metadata = meta({ title: "Privacy", description: "What SJ Impex receives when you send an enquiry, how it is used, and what this website keeps in your browser.", path: "/privacy" });
 export default function Page() {
   return (
     <div className="wrap page prose"><h1>Privacy</h1>

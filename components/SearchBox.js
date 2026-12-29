@@ -17,14 +17,14 @@ export default function SearchBox({ examples = [] }) {
       <form role="search" action="/products" onSubmit={(e) => { e.preventDefault(); go(q); }}>
         <label className="sr" htmlFor="q">Search by rating, code or product</label>
         <input id="q" name="q" type="search" autoComplete="off" placeholder="Rating, code or product" value={q} onFocus={() => setOpen(true)} onChange={(e) => { setQ(e.target.value); setOpen(true); }} />
-        <button className="btn">Search</button>
+        <button className="btn navy">Search</button>
       </form>
       {open && res && (
         <div className="sugg">
           {list.map(({ product: p, rows }) => (
             <Link key={p.slug} href={`/products/${p.slug}${rows.length === 1 ? `?rating=${encodeURIComponent(rows[0].label)}` : ""}`}>
               <Img name={p.img} size={44} width="44" height="44" />
-              <span><b>{p.name}</b>{rows.length > 0 && <small>{[...new Set(rows.map((r) => r.label))].slice(0, 3).join(", ")}</small>}</span>
+              <span><b>{p.name}</b>{rows.length > 0 && <small>{[...new Set(rows.map((r) => r.label))].slice(0, 3).join("; ")}</small>}</span>
             </Link>
           ))}
           {!list.length && <p>{res.also.length ? "No listed rating matches. We can quote it from our dealerships." : "Nothing listed matches. Send us the part number and we will check."}</p>}

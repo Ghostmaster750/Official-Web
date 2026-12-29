@@ -15,7 +15,7 @@ export default function Ratings({ product, table }) {
   useEffect(() => { const go = () => { setSolid(true); box.current.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); }; addEventListener("show-3d", go); return () => removeEventListener("show-3d", go); }, []);
   useEffect(() => {
     const want = new URLSearchParams(location.search).get("rating");
-    const k = want ? rows.findIndex((r) => r.label === want) : -1;
+    const bare = (s) => s.replace(/[\s,]+/g, ""), k = want ? rows.findIndex((r) => bare(r.label) === bare(want)) : -1;
     if (k >= 0) { setI(k); setChosen(true); }
   }, [rows]);
   const r = rows[i];
@@ -38,6 +38,7 @@ export default function Ratings({ product, table }) {
                   ? <th key={j} scope="row">{shape ? <button type="button" className="pick" aria-pressed={k === i} onClick={(e) => { e.stopPropagation(); pick(k); }}>{c}</button> : c}</th>
                   : <td key={j} className={c === "On request" ? "soft" : ""}>{c}</td>)}
                 <td className="act" onClick={(e) => e.stopPropagation()}>
+                  {rows[k].sheet && <a className="pdf" href={`/datasheets/${rows[k].sheet}.pdf`} aria-label={`Datasheet for ${rows[k].label} (PDF)`}>Datasheet</a>}
                   <AddButton label="Add" className="btn tiny" item={itemOf(product, k)} />
                 </td>
               </tr>

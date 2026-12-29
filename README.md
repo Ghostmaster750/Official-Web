@@ -1,8 +1,8 @@
-# SJ IMPEX LLP website
+# SJ Impex LLP website
 
 The website for www.sjimpexllp.com. It covers the components business, with Aprica Components, and has a separate Aprica Lighting section at `/lighting`.
 
-The design is navy, gold and white. Scroll effects switch off for visitors who ask their device for less motion.
+The design is navy, gold and white, and follows the brand guidelines of December 2026. Scroll effects switch off for visitors who ask their device for less motion.
 
 It is built with Next.js and exports plain static pages, so it needs no server or database.
 
@@ -42,9 +42,15 @@ Visitors can paste rows from Excel into the form. `lib/bom.js` reads the quantit
 
 **Photos.** Replace the original and keep its name. Every build makes the smaller sizes that phones and laptops download (`scripts/images.mjs`). A new product also needs an entry in `lib/notes.js` and a line under its category in `lib/brands.js`. `npm test` tells you if one is missing.
 
-**Link previews.** The pictures that WhatsApp and LinkedIn show are in `public/share`, 1200 × 630, one for each page. A new page uses the home picture until it has its own.
+**Link previews.** The pictures that WhatsApp and LinkedIn show are in `public/share`, 1200 × 630, one for each page. Navy is SJ Impex, Indigo is Aprica Components, and the darkest is Aprica Lighting. A new page uses the home picture until it has its own.
 
-**PDFs.** If you change a rating or specification, replace its PDF too. Open `/datasheet/<name>` on the site, such as `/datasheet/dc-link`, `/datasheet/lighting-street` or `/datasheet/line-card`, print it to PDF with no margins, and save it over the file in `public/datasheets`.
+**PDFs.** Every Aprica part has its own datasheet in `public/datasheets`, named after the part. The product list is `public/SJ-Impex-LLP-product-list.pdf`. The page behind each PDF is in `print`, under the same name. To change a value:
+
+1. Change it in `lib/products.js` or `lib/lighting.js`, and in the page in `print`.
+2. On a datasheet, raise the issue number and the month at the top.
+3. Open the page in Chrome and print it to PDF: no margins, background graphics on. Save it over the old file.
+
+`sheet` in `lib/products.js` says which PDF belongs to which part. `npm test` tells you if a file is missing, or if one is no longer used.
 
 **Search engines.** After a content change, update the date in `app/sitemap.js`.
 
@@ -60,3 +66,12 @@ npm run dev
 Open http://localhost:3000. `npm run build` writes the finished site to `out`. `npm test` checks the calculators, the search and the parts-list reader.
 
 The wide photographs and several category images are AI-generated illustrations carried over from the previous site. They do not show a specific rating or model.
+
+## Brand rules the site keeps
+
+- One gold button on a screen, for the main action. Every other button is outlined, navy or white.
+- Each page ends with a marker and a person to call: a gold diamond for SJ Impex, a sun for Aprica Lighting. It is in `components/Footer.js`.
+- Headlines and text are Anek. Table heads, captions and footers use its narrow width. The font files are in `app/fonts`, under the Open Font Licence.
+- Write SJ Impex and Aprica in a sentence. SJ Impex LLP is for legal lines and labels.
+- Write 700 V DC and 310 V AC, with the spaces. The search still understands 700VDC.
+- Logos come from the files in `public`. Never type them.

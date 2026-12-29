@@ -1,2 +1,2 @@
 "use client"; // keeps other pages from downloading it early
-export default function ApricaLogo(props) { return <img src="/aprica-white.svg" alt="Aprica" {...props} />; }
+export default function ApricaLogo(props) { return <img src="/aprica-components-white.svg" alt="Aprica Components" {...props} />; }

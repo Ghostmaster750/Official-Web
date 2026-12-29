@@ -1,6 +1,6 @@
 // Run with: npm test
 import test from "node:test"; import assert from "node:assert/strict";
-import * as c from "../lib/calc.js"; import { search } from "../lib/search.js"; import { readBom } from "../lib/bom.js"; import { products, productBy } from "../lib/products.js"; import { notes } from "../lib/notes.js"; import { categories, sectors } from "../lib/brands.js"; import { circuits } from "../lib/circuits.js";
+import * as c from "../lib/calc.js"; import { search } from "../lib/search.js"; import { readBom } from "../lib/bom.js"; import { products, productBy, sheetsOf } from "../lib/products.js"; import { lights } from "../lib/lighting.js"; import { readdirSync } from "node:fs"; import { notes } from "../lib/notes.js"; import { categories, sectors } from "../lib/brands.js"; import { circuits } from "../lib/circuits.js";
 const close = (a, b, p = 0.005) => assert.ok(Math.abs(a - b) <= Math.abs(b) * p, `${a} is not close to ${b}`);
 
 test("capacitor markings", () => {
@@ -64,4 +64,10 @@ test("every family has notes, a category row and working links", () => {
   assert.deepEqual(Object.keys(notes).filter((k) => !productBy[k]), []);
   for (const k of categories) for (const [, s] of k.jobs) assert.equal(productBy[s]?.cat, k.slug, s);
   for (const s of sectors) { assert.ok(circuits[s.slug]); assert.equal(s.needs.length, 3); }
+});
+test("every datasheet and photo named in the data is there", () => {
+  const files = new Set(readdirSync(new URL("../public/datasheets", import.meta.url))), pics = new Set(readdirSync(new URL("../public/images", import.meta.url)).map((f) => f.replace(/\.\w+$/, "")));
+  const named = [...products.filter((p) => p.brands.includes("aprica")).flatMap((p) => { const s = sheetsOf(p); assert.ok(s.length, `${p.slug} has no datasheet`); return s.map(([, href]) => href.split("/").at(-1)); }), ...lights.map((l) => `Aprica-${l.name.toLowerCase().replaceAll(" ", "-")}.pdf`)];
+  for (const f of named) assert.ok(files.has(f), f); assert.equal(new Set(named).size, files.size, "a file in public/datasheets is not linked anywhere");
+  for (const p of products) for (const i of [p.img, ...(p.rows || []).map((r) => r.img).filter(Boolean)]) assert.ok(pics.has(i), i);
 });

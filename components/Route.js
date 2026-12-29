@@ -1,5 +1,5 @@
 import { dealers } from "@/lib/brands";
-// A circuit board picture of how an enquiry works: every maker runs into SJ IMPEX, and one quotation comes out.
+// A circuit board picture of how an enquiry works: every maker runs into SJ Impex, and one quotation comes out.
 const makers = [...dealers.map((b) => [b.name, `/dealerships/${b.slug}`]), ["Aprica Components", "/aprica-components"]];
 const Quote = ({ x, y }) => (
   <g className="quote" transform={`translate(${x} ${y})`}><rect width="132" height="164" rx="10" /><path className="fold" d="M100 0v32h32" />

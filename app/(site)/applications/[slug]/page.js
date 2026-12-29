@@ -14,7 +14,7 @@ export const generateStaticParams = () => sectors.map((s) => ({ slug: s.slug }))
 const placed = (slug) => circuits[slug].filter((c) => c.p);
 export async function generateMetadata({ params }) {
   const s = sectorBy[(await params).slug], parts = listed([...new Set(placed(s.slug).map((c) => inline(nameOf(productBy[c.p]))))].slice(0, 4));
-  return meta({ title: `Components for ${inline(s.name)}`, description: `Where ${parts} go in ${inline(s.name)}, and what to check in each one. From SJ IMPEX, Mumbai.`, path: `/applications/${s.slug}`, share: s.slug });
+  return meta({ title: `Components for ${inline(s.name)}`, description: `Where ${parts} go in ${inline(s.name)}, and what to check in each one. From SJ Impex, Mumbai.`, path: `/applications/${s.slug}`, share: s.slug });
 }
 export default async function Page({ params }) {
   const s = sectorBy[(await params).slug], spots = placed(s.slug), used = new Set(spots.map((c) => c.p)), rest = products.filter((p) => p.apps.includes(s.slug) && !used.has(p.slug)), name = inline(s.name);
@@ -26,7 +26,7 @@ export default async function Page({ params }) {
         <ul className="spots">{spots.map((c, i) => { const p = productBy[c.p]; return <li key={i}><span className="tile"><Img name={p.img} size={120} width="120" height="120" /></span><div><h3><Link href={`/products/${p.slug}`}>{p.name}</Link></h3><p>{c.why}</p>{span(p) && <p className="by">{span(p)}</p>}</div><div><p className="mini">Tell us</p><ul>{p.ask.map((a) => <li key={a}>{a}</li>)}</ul></div></li>; })}</ul></section>
       <section className="spec"><h2>What matters in {name}</h2><div className="checks">{s.needs.map(([h, d]) => <div key={h}><h3>{h}</h3><p>{d}</p></div>)}</div></section>
       {rest.length > 0 && <section className="spec"><h2>Also used</h2><div className="grid">{rest.map((p) => <ProductCard key={p.slug} p={p} />)}</div></section>}
-      <section className="twoask"><div><h2>Send us your parts list</h2><p>Paste the rows from your BOM. We’ll price it across every brand we handle, and tell you if a part looks wrong for the job.</p></div><Link className="btn big" href="/contact#bom">Send your BOM</Link></section>
+      <section className="twoask"><div><h2>Send us your parts list</h2><p>Paste the rows from Excel. We’ll price it across every brand we handle, and tell you if a part looks wrong for the job.</p></div><Link className="btn big" href="/contact#bom">Send your list</Link></section>
     </div></>
   );
 }

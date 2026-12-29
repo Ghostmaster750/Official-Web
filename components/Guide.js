@@ -8,7 +8,7 @@ import { site, meta } from "@/lib/site";
 export const guideMeta = (slug) => { const g = guideBy[slug]; return meta({ title: g.title, description: g.desc, path: `/guides/${slug}`, share: slug }); };
 export default function Guide({ slug, children }) {
   const g = guideBy[slug], url = `${site.url}/guides/${slug}`;
-  const ld = { "@context": "https://schema.org", "@type": "TechArticle", headline: g.title, description: g.desc, url, mainEntityOfPage: url, image: `${site.url}/share/${slug}.jpg`, datePublished: "2026-12-28", dateModified: "2026-12-28", inLanguage: "en-IN", author: { "@id": `${site.url}/#company` }, publisher: { "@id": `${site.url}/#company` } };
+  const ld = { "@context": "https://schema.org", "@type": "TechArticle", headline: g.title, description: g.desc, url, mainEntityOfPage: url, image: `${site.url}/share/${slug}.jpg`, datePublished: "2026-12-28", dateModified: "2026-12-29", inLanguage: "en-IN", author: { "@id": `${site.url}/#company` }, publisher: { "@id": `${site.url}/#company` } };
   return (
     <article className="wrap page guide">
       <Crumbs trail={[["Tools and guides", "/tools"]]} here={[g.title, `/guides/${slug}`]} />
