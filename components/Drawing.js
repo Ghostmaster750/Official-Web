@@ -60,6 +60,25 @@ export default function Drawing({ shape, d, label }) {
       </svg>
     );
   }
+  if (shape === "mlcc") { // top, end and side, with the thickest body made in this size
+    const { L, W, t0, t, m } = d, u = L / 24, x = u * 3, y = u * 13, xe = x + L + u * 15, ys = y + W + u * 14, thick = t0 === t ? f1(t) : `${f1(t0)} to ${f1(t)}`, body = u * 0.35;
+    const two = (Y, h) => [0, L - m].map((o) => <rect key={o} className="cap" x={x + o} y={Y} width={m} height={h} />);
+    return (
+      <svg className="drawing" viewBox={`0 0 ${Math.max(xe + W + u * 3, x + L + u * 16)} ${ys + t + u * 8}`} role="img" aria-label={`${label}: length ${L}, width ${W}, thickness ${thick} mm. Terminations ${m} mm long.`}>
+        <g className="part" strokeWidth={u * 0.18}>
+          <rect className="clay" x={x + m} y={y + body} width={L - 2 * m} height={W - 2 * body} />{two(y, W)}
+          <rect className="clay" x={x + m} y={ys + body} width={L - 2 * m} height={t - 2 * body} />{two(ys, t)}
+          <rect className="cap" x={xe} y={y} width={W} height={t} />
+        </g>
+        <Dim a={[x, y]} b={[x + L, y]} off={-u * 7} label={f1(L)} u={u * 0.6} />
+        <Dim a={[x, y]} b={[x + m, y]} off={-u * 2} label={f1(m)} u={u * 0.6} />
+        <Dim a={[x + L, y]} b={[x + L, y + W]} off={u * 2} label={f1(W)} u={u * 0.6} vertical />
+        <Dim a={[x + L, ys]} b={[x + L, ys + t]} off={u * 2} label={thick} u={u * 0.6} vertical />
+        <Dim a={[xe, y]} b={[xe + W, y]} off={-u * 2} label={f1(W)} u={u * 0.6} />
+        {[["Top", x + L / 2, y + W], ["End", xe + W / 2, y + t], ["Side", x + L / 2, ys + t]].map(([w, h, v]) => <text key={w} className="dimt" x={h} y={v + u * 4} fontSize={u * 2.1} textAnchor="middle">{w}</text>)}
+      </svg>
+    );
+  }
   const { L, T, H, P, P2, D } = d;
   const u = (L + T + Math.max(H, L * 0.6)) / 62;
   const lead = Math.max(H * 0.34, u * 7), gap = u * 15;

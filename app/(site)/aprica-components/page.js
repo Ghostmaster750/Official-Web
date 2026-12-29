@@ -6,15 +6,15 @@ import ApricaLogo from "@/components/ApricaLogo";
 import Photo from "@/components/Photo";
 import { apricaRange, span, sheetsOf } from "@/lib/products";
 import { meta } from "@/lib/site";
-export const metadata = meta({ title: "Aprica film capacitors, resistors and IC sockets", description: "Aprica Components: DC-link, AC filter, X2, fan regulator and polyester capacitors, resistors, IC sockets and burg strips, with drawings and datasheets.", path: "/aprica-components", share: "aprica-components" });
-const groups = [["Film capacitors", ["dc-link", "ac-film", "x2", "fan", "polyester", "film"]], ["Resistors", ["carbon", "wire", "smd-resistor"]], ["Sockets and headers", ["socket", "right-angle-ic-sockets", "burg-strips"]]];
+export const metadata = meta({ title: "Aprica capacitors, resistors and IC sockets", description: "Aprica Components: DC-link, AC filter, X2, fan regulator, polyester and SMD ceramic capacitors, resistors, IC sockets and burg strips, with drawings and datasheets.", path: "/aprica-components", share: "aprica-components" });
+const groups = [["Film capacitors", ["dc-link", "ac-film", "x2", "fan", "polyester", "film"]], ["Ceramic capacitors", ["chip"]], ["Resistors", ["carbon", "wire", "smd-resistor"]], ["Sockets and headers", ["socket", "right-angle-ic-sockets", "burg-strips"]]];
 export default function Page() {
   return (
     <>
       <section className="own first under"><Photo name="photo-board" pos="70% 50%" eager /><div className="wrap">
         <div className="top"><h1 className="lockup"><ApricaLogo width="560" height="57" /></h1>
           <div><p className="line"><b>At home in the heat.</b> Our film capacitors are rated for −40 to +85 °C.</p>
-            <p>The range also covers resistors, IC sockets and burg strips. Check ratings and dimensions here, download the datasheet for each part, and order samples or production quantities.</p></div></div>
+            <p>The range also covers SMD ceramic capacitors, resistors, IC sockets and burg strips. Check ratings and dimensions here, download the datasheet for each part, and order samples or production quantities.</p></div></div>
         <Lineup />
       </div></section>
       <Teardown />
