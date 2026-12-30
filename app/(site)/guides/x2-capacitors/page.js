@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Guide, { guideMeta, Table } from "@/components/Guide";
+import Faq from "@/components/Faq";
 import { Mains } from "@/components/Diagrams";
 export const metadata = guideMeta("x2-capacitors");
 export default function Page() {
@@ -21,6 +22,11 @@ export default function Page() {
       <h2>What to send us</h2>
       <ul className="bul"><li>Capacitance and AC voltage</li><li>Lead pitch and maximum height</li><li>The standard your product is tested to</li><li>The approval marks you need, such as ENEC, VDE, UL or BIS</li></ul>
       <p>If your product needs a certified part, say so before you order, and ask for the certificate.</p>
+      <Faq items={[
+        ["What is the difference between X1 and X2?", "The surge they are tested with: 4 kV for X1 and 2.5 kV for X2, for values up to 1 µF. X1 is for equipment that sees larger surges."],
+        ["Can I fit an ordinary film capacitor in place of an X2?", "No. An ordinary film part has a DC rating and no safety class. Across the mains it can fail short and catch fire."],
+        ["Can an X2 capacitor go between live and earth?", "No. That place needs a Y capacitor, which is tested harder because a failure there can give a shock."],
+      ]} />
       <Link className="btn" href="/contact?part=X2+capacitor">Ask about an X2 capacitor</Link>
     </Guide>
   );

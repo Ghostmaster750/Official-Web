@@ -97,7 +97,7 @@ export default function Teardown() {
     <section className={`teardown ${state}`} ref={host} aria-label="Inside an Aprica DC-link capacitor">
       <div className="pin"><canvas ref={canvas} aria-hidden="true" />{state === "flat" && <Img className="flatpic" name="dc-link" size={460} alt="Aprica 75 µF, 700 V DC capacitor" />}
         <div className="wrap"><div className="steps">{steps.map((s, i) => (
-          <article key={s.h} className={i === at ? "on" : i < at ? "gone" : ""}><h2>{s.h}</h2><p>{s.p}</p>{s.end && <div className="acts"><Link className="btn" href={`/products/dc-link?rating=${encodeURIComponent("75 µF, 700 V DC")}`}>See ratings and drawings</Link><Link className="btn line" href="/aprica-components">All Aprica Components</Link></div>}</article>
+          <article key={s.h} className={i === at ? "on" : i < at ? "gone" : ""}><h2>{s.h}</h2><p>{s.p}</p>{s.end && <div className="acts"><Link className="btn" href="/products/dc-link/75uf-700v-dc">See its drawing and values</Link><Link className="btn line" href="/aprica-components">All Aprica Components</Link></div>}</article>
         ))}</div></div>
         <span className="rail" aria-hidden="true" /><p className="wrap fine">Simplified model of the construction.</p></div>
     </section>

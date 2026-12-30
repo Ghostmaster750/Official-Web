@@ -1,6 +1,7 @@
 // Run with: npm test
 import test from "node:test"; import assert from "node:assert/strict";
-import * as c from "../lib/calc.js"; import { search } from "../lib/search.js"; import { readBom } from "../lib/bom.js"; import { products, productBy, sheetsOf } from "../lib/products.js"; import { lights } from "../lib/lighting.js"; import { readdirSync } from "node:fs"; import { notes } from "../lib/notes.js"; import { categories, sectors } from "../lib/brands.js"; import { circuits } from "../lib/circuits.js";
+import * as c from "../lib/calc.js"; import { search } from "../lib/search.js"; import { readBom } from "../lib/bom.js"; import { products, productBy, sheetsOf, pageOf } from "../lib/products.js"; import { lights } from "../lib/lighting.js"; import { readdirSync } from "node:fs"; import { notes } from "../lib/notes.js"; import { categories, sectors, brands } from "../lib/brands.js"; import { circuits } from "../lib/circuits.js";
+import { parts, partBy, hrefOf } from "../lib/parts.js"; import { codes } from "../lib/codes.js"; import { titles } from "../lib/titles.js"; import { faq, brandFaq } from "../lib/faq.js"; import { tools, guides } from "../lib/guides.js";
 const close = (a, b, p = 0.005) => assert.ok(Math.abs(a - b) <= Math.abs(b) * p, `${a} is not close to ${b}`);
 
 test("capacitor markings", () => {
@@ -40,6 +41,24 @@ test("discharge resistor suggestions hold up", () => {
   const d = c.bleed({ uf: 75, v: 700, ac: false, to: 60, s: 60 }); assert.deepEqual([d.n, d.each, d.rating[0]], [3, 100000, "2 W"]); assert.ok(d.time <= 60); close(d.loss, 1.633, 0.001);
   for (const uf of [0.1, 0.47, 1, 12, 470]) for (const v of [24, 230, 400, 800]) for (const s of [0.5, 1, 5, 60]) { const r = c.bleed({ uf, v, ac: v === 230, to: 15, s }); assert.ok(r.time <= s * 1.0001 && r.each <= r.max); assert.ok(r.time > s * 0.85, `${uf} ${v} ${s} ${r.time}`); }
 });
+test("markings on SMD resistors", () => {
+  // The E-96 table on page 4 of our datasheet
+  const table = "100 102 105 107 110 113 115 118 121 124 127 130 133 137 140 143 147 150 154 158 162 165 169 174 178 182 187 191 196 200 205 210 215 221 226 232 237 243 249 255 261 267 274 280 287 294 301 309 316 324 332 340 348 357 365 374 383 392 402 412 422 432 442 453 464 475 487 499 511 523 536 549 562 576 590 604 619 634 649 665 681 698 715 732 750 768 787 806 825 845 866 887 909 931 953 976";
+  assert.deepEqual(c.E96.map((v) => Math.round(v * 10)), table.split(" ").map(Number));
+  for (const [t, o] of [["103", 1e4], ["1002", 1e4], ["1003", 1e5], ["30E", 2e6], ["01C", 1e4], ["68X", 49.9], ["5R6", 5.6], ["R22", 0.22], ["47R", 47], ["100", 10], ["363", 36000], ["000", 0]]) assert.equal(c.readSmd(t)?.ohms, o, t);
+  for (const t of ["", "00A", "97A", "12345", "ABC", "030"]) assert.equal(c.readSmd(t), null, t);
+  assert.deepEqual(c.smdMarks(1e4), { three: "103", four: "1002", e96: "01C" }); assert.deepEqual(c.smdMarks(4700), { three: "472", four: "4701", e96: "" }); assert.deepEqual(c.smdMarks(0.22), { three: "R22", four: "R220", e96: "" });
+  for (const v of [...c.E24, ...c.E96]) for (let e = -1; e <= 6; e++) { const o = +(v * 10 ** e).toPrecision(6); for (const m of Object.values(c.smdMarks(o))) if (m) close(c.readSmd(m).ohms, o, 1e-6); }
+});
+test("DC-link maths, against a simulation and published results", () => {
+  // Adds up the bridge current through the output cycle, without the formula
+  const sim = (M, pf) => { const phi = Math.acos(pf), N = 4000; let sq = 0, av = 0; for (let k = 0; k < N; k++) { const th = ((k + 0.5) / N) * (Math.PI / 3), d1 = (Math.sqrt(3) / 2) * M * Math.sin(Math.PI / 3 - th), d2 = (Math.sqrt(3) / 2) * M * Math.sin(th), a = Math.cos(th - phi), b = -Math.cos(th - phi - (4 * Math.PI) / 3); sq += (d1 * a * a + d2 * b * b) / N; av += (d1 * a + d2 * b) / N; } return Math.sqrt(2 * (sq - av * av)); };
+  for (const [M, pf] of [[0.3, 1], [0.61, 1], [0.9, 0.9], [1.1, 0.8], [0.8, 0.5], [1, 0]]) close(c.linkRipple(1, M, pf), sim(M, pf), 1e-4);
+  // Vujacic and others, Energies 2018, 11, 471: 3m/4 − 9m²/8 at unity power factor and √3m/4 at zero, where m = M ÷ 2
+  for (const m of [0.1, 0.2, 1 / 3]) close(c.linkCharge(2 * m, 1), 0.75 * m - 1.125 * m * m, 1e-3); for (const m of [0.2, 0.5]) close(c.linkCharge(2 * m, 0), (Math.sqrt(3) / 4) * m, 1e-3);
+  assert.ok(c.link3({ vdc: 500, vll: 415, irms: 10, pf: 1, khz: 10, dv: 10 }).over); close(c.link3({ vdc: 650, vll: 415, irms: 10, pf: 0.9, khz: 10, dv: 10 }).uf, 18.8, 0.01);
+  close(c.link1({ vdc: 400, va: 3000, hz: 50, dv: 20 }).uf, 1194, 0.001);
+});
 test("search finds what buyers type", () => {
   const top = (q) => search(q).hits[0]?.product.slug, any = (q) => { const r = search(q); return [...r.hits.map((h) => h.product.slug), ...r.also.map((p) => p.slug)]; };
   for (const [q, s] of [["0.1uF 275VAC X2", "x2"], ["fan regulator", "fan"], ["225K 250VAC", "fan"], ["10 W wire-wound", "wire"], ["24 pin socket", "socket"], ["super capacitor", "supercapacitor"], ["electrolitic capasitor", "electrolytic"], ["polyster capacitor", "polyester"], ["starting condenser", "motor-start"], ["running condenser", "motor-run"], ["berg strip", "burg-strips"], ["ic base", "socket"], ["trimpot", "preset"], ["100 kpf 100v", "film"], ["potentiometre", "potentiometer"], ["10k 1/4w cfr", "carbon"], ["vishay x2 capacitor", "x2"], ["transorb", "tvs"], ["mfr 1%", "metal"], ["75uf 700vdc", "dc-link"], ["mov 0.1uf 310vac", "x2"], ["0.47/310", "x2"], ["0.1/630v", "polyester"], ["1/250 fan", "fan"], ["smaj15a", "tvs"], ["0805 capacitor", "chip"], ["x7r 0805 100nf 50v", "chip"], ["smd capacitor", "chip"], ["mlcc 10uf 1206", "chip"], ["1812 capacitor", "chip"], ["1210", "chip"], ["0805 resistor", "smd-resistor"], ["smd resistor 10k 1%", "smd-resistor"], ["1/10w 0603 4k7", "smd-resistor"], ["zero ohm jumper", "smd-resistor"]]) assert.equal(top(q), s, q);
@@ -68,6 +87,29 @@ test("every family has notes, a category row and working links", () => {
   assert.deepEqual(Object.keys(notes).filter((k) => !productBy[k]), []);
   for (const k of categories) for (const [, s] of k.jobs) assert.equal(productBy[s]?.cat, k.slug, s);
   for (const s of sectors) { assert.ok(circuits[s.slug]); assert.equal(s.needs.length, 3); }
+});
+test("every Aprica rating has a page, and the numbers on it hold", () => {
+  assert.equal(new Set(parts.map(hrefOf)).size, parts.length);
+  for (const p of products.filter((x) => x.rows && !["film", "carbon"].includes(x.slug))) p.rows.forEach((r, k) => { if (r.d || p.pins) assert.ok(partBy[pageOf(p, k).replace("/products/", "")]?.at.includes(k), r.label); });
+  assert.equal(pageOf(productBy.film, 8), "/products/film?rating=0.1%20%C2%B5F%2C%20100%20V%20DC"); assert.equal(pageOf(productBy.polyester, 1), "/products/polyester");
+  const x2 = partBy["x2/0-68uf-310v-ac"], w = Object.fromEntries(x2.work); assert.equal(w["Three-digit code"], "684"); assert.match(w["Discharge resistor"], /2 × 270 kΩ/); assert.deepEqual(partBy["x2/0-1uf-310v-ac"].at, [1, 2, 3]);
+  assert.equal(Object.fromEntries(partBy["dc-link/75uf-700v-dc"].work)["Energy stored at 700 V"], "18.4 J");
+  assert.deepEqual(partBy["wire/10w"].table.rows.find((r) => r[0] === "10 Ω"), ["10 Ω", "1 A", "10 V"]); assert.deepEqual(partBy["smd-resistor/0805"].table.rows.at(-1), ["1 MΩ", "150 µA", "150 V", "Voltage"]);
+  assert.deepEqual(partBy["chip/0805"].table.rows.find((r) => r[0] === "50").slice(1, 4), ["0.022 µF", "10 µF", "10 µF"]);
+});
+test("capacitor code pages agree with the calculator and the range", () => {
+  for (const k of codes) { close(c.readCap(k.code).pf, k.pf, 1e-9); assert.ok(k.film.length + k.smd.length > 0, k.code); }
+  const k = codes.find((x) => x.code === "104"); assert.equal(k.value, "0.1 µF"); assert.equal(k.film.length, 7); assert.deepEqual(k.smd.find((r) => r[0] === "0805"), ["0805", "–", "250 V DC", "–"]);
+});
+test("titles and descriptions fit, and every product and guide has its text", () => {
+  const all = [...Object.entries(titles).map(([s, [t, d]]) => [s, t, d]), ...brands.filter((b) => b.title).map((b) => [b.slug, b.title, b.desc]), ...categories.map((k) => [k.slug, k.title, k.desc]), ...sectors.map((s) => [s.slug, s.title, s.desc]), ...tools.map((t) => [t.slug, t.seo, t.desc]), ...guides.map((g) => [g.slug, g.seo, g.desc]), ...parts.map((x) => [hrefOf(x), x.title, x.desc]), ...codes.map((k) => [k.code, k.title, k.desc])];
+  for (const [s, t, d] of all) { assert.ok(t.length <= 52, `${s} title is ${t.length}`); assert.ok(d.length >= 100 && d.length <= 158, `${s} description is ${d.length}`); }
+  assert.equal(new Set(all.map((x) => x[1])).size, all.length, "two pages share a title"); assert.equal(new Set(all.map((x) => x[2])).size, all.length, "two pages share a description");
+  for (const p of products) { assert.ok(titles[p.slug], `${p.slug} has no title`); assert.ok(faq[p.slug]?.length >= 2, `${p.slug} has no questions`); }
+  for (const g of guides) { for (const s of g.parts) assert.ok(productBy[s], s); for (const s of g.tools) assert.ok(tools.some((t) => t.slug === s), s); }
+  const asked = [...Object.values(faq).flat(), ...brands.filter((b) => b.title).flatMap(brandFaq)]; for (const [q, a] of asked) { assert.match(q, /\?$/); assert.ok(a.length < 330, q); }
+  // Words the brand guidelines leave out
+  for (const [q, a] of asked) assert.doesNotMatch(`${q} ${a}`, /\b(solutions?|premium|world-class|high-quality|cheapest)\b/i);
 });
 test("every datasheet and photo named in the data is there", () => {
   const files = new Set(readdirSync(new URL("../public/datasheets", import.meta.url))), pics = new Set(readdirSync(new URL("../public/images", import.meta.url)).map((f) => f.replace(/\.\w+$/, "")));

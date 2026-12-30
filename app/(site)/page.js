@@ -10,19 +10,26 @@ import Photo from "@/components/Photo";
 import ToolList from "@/components/ToolList";
 import { dealers, imports } from "@/lib/brands";
 import { products } from "@/lib/products";
-import { waLink, meta } from "@/lib/site";
+import { site, waLink, meta } from "@/lib/site";
+import { company } from "@/lib/ld";
+import Ld from "@/components/Ld";
 
-export const metadata = meta({ absolute: "SJ Impex | Passive electronic components, Mumbai", description: "Authorised distributor for seven Indian component makers, with its own Aprica Components range. Capacitors, resistors, IC sockets and diodes, from Mumbai.", path: "/", share: "home" });
+export const metadata = meta({ absolute: "Electronic components distributor in Mumbai | SJ Impex", description: "Authorised distributor for Keltron, Elcon, GPEL, KOhm, Thakor and Jimcap, with our own Aprica range. Capacitors, resistors and IC sockets, across India.", path: "/", share: "home" });
+// The name Google shows above our results
+const website = { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.short, alternateName: [site.name, "sjimpexllp.com"], url: `${site.url}/`, inLanguage: "en-IN", publisher: company };
+// A few parts and pages people ask for by name
+const quick = [["/products/x2/0-1uf-310v-ac", "0.1 µF X2 capacitor"], ["/products/fan/2-2uf-250v-ac", "2.2 µF fan regulator capacitor"], ["/products/dc-link/75uf-700v-dc", "75 µF DC-link capacitor"], ["/products/polyester/0-1uf-630v-dc", "104K 630 V capacitor"], ["/dealerships/keltron", "Keltron electrolytics"], ["/products/motor-run", "Motor run capacitors"], ["/products/wire/10w", "10 W wire-wound resistor"], ["/products/smd-resistor/0805", "0805 chip resistor"], ["/products/chip/0603", "0603 ceramic capacitor"], ["/products/socket/8-pin", "8 pin IC base"], ["/products/socket/40-pin", "40 pin IC base"], ["/products/burg-strips", "Burg strips"]];
 const cards = [["capacitors", "Capacitors", "Film, electrolytic, ceramic, motor and supercapacitors", "cat-capacitors", 1], ["resistors", "Resistors", "Carbon, metal film, wire-wound, fusible and chip", "cat-resistors", 1], ["connectors", "IC sockets and headers", "Round-pin sockets and burg strips (pin headers)", "cat-connectors", 1], ["controls", "Potentiometers and presets", "Rotary and trimming", "potentiometer"], ["semiconductors", "Diodes and rectifiers", "SMD diodes, bridges and TVS", "bridge"]];
 const path = [["Design", "Tell us the voltage, ripple, temperature and board space. We’ll suggest ratings and send the datasheet, so your layout can move ahead."], ["Sample", "Try the part in your own circuit. We supply prototype quantities, so you can prove the design before you commit."], ["Quote", "Send one parts list. We’ll price it across every brand we handle, and name any alternative clearly for you to approve."], ["Production", "Move to repeat orders with the same contact and the same agreed parts. As your volumes grow, we plan the supply with you."]];
 
 export default function Home() {
   return (
     <>
+      <Ld data={website} />
       <section className="hero under" data-scrub="top">
         <Photo name="photo-parts" phone="photo-parts-m" alt="Electrolytic and film capacitors, resistors and IC sockets" eager /><HeroParts />
-        <div className="wrap"><h1><span>The right components</span> <span>for what you</span> <span>build next</span></h1>
-          <p className="lead">Seven authorised dealerships and our own Aprica range, backed by people who know the parts. We support your design from first sample to full production.</p>
+        <div className="wrap"><h1><span>Electronic components</span> <span>for what you</span> <span>build next</span></h1>
+          <p className="lead">Seven authorised dealerships and our own Aprica range, supplied across India from Mumbai. We support your design from first sample to full production.</p>
           <div className="acts"><Link className="btn big" href="/products">Explore products</Link><Link className="btn big line" href="/contact#bom">Send your list</Link></div></div>
       </section>
 
@@ -39,12 +46,13 @@ export default function Home() {
       <section className="wrap cats">
         <div className="top"><h2 data-r="">Capacitors, resistors and more, from one source</h2><div className="seek"><SearchBox examples={["0.1 µF 275 V AC", "10 W wire-wound"]} /></div></div>
         <div className="bento">{cards.map(([s, t, d, img, photo], i) => <Link key={s} href={`/products/${s}`} className={photo ? "card photo" : "card"} data-r="wipe" style={{ "--d": `${(i % 3) * 90}ms` }}><Img name={img} size={500} sizes={photo ? "(max-width:820px) 90vw, 460px" : "(max-width:820px) 160px, 270px"} /><span><b>{t}</b><small>{d}</small><em>{products.filter((p) => p.cat === s).length} families</em></span></Link>)}</div>
+        <div className="each"><h3>Straight to a part</h3><p className="tags">{quick.map(([href, t]) => <Link key={href} href={href} prefetch={false}>{t}</Link>)}</p></div>
       </section>
 
       <section className="labs"><div className="wrap">
         <div className="top"><h2 data-r="">We know where each part goes, and why</h2><p>Choose the equipment you make. Follow the current, then select a part to see the job it does.</p></div>
         <Circuit />
-        <div className="bench"><div className="top"><h2 data-r="">Work it out before you order</h2><p>Free calculators for the bench and the purchase desk. The <Link href="/tools">guides</Link> cover DC-link, X2, motor and fan regulator capacitors.</p></div><ToolList /></div>
+        <div className="bench"><div className="top"><h2 data-r="">Work it out before you order</h2><p>Free calculators for the bench and the purchase desk. The <Link href="/tools">guides</Link> cover capacitor classes, SMD sizes, resistor wattage and HSN codes.</p></div><ToolList /></div>
       </div></section>
 
       <section className="grow" data-scrub=""><div className="wrap">

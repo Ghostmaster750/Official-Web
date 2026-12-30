@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Guide, { guideMeta, Table } from "@/components/Guide";
+import Faq from "@/components/Faq";
 import { Motors } from "@/components/Diagrams";
 export const metadata = guideMeta("motor-capacitors");
 export default function Page() {
@@ -19,6 +20,12 @@ export default function Page() {
       <p className="warn"><b>Mains voltage can kill.</b> Leave live measurements to someone trained for them. For a safer check, switch off, discharge the capacitor through a resistor, and use a capacitance meter.</p>
       <h2>What to send us</h2>
       <ul className="bul"><li>Start or run, with the µF and voltage on the old part</li><li>Hours a day for a run capacitor, or starts per hour for a start capacitor</li><li>Case size, terminals and mounting. A photo of the old part helps.</li></ul>
+      <Faq items={[
+        ["Can a run capacitor be used to start a motor?", "Yes, if the µF matches, though it will be larger. Never do it the other way round. A start capacitor overheats if it stays in circuit."],
+        ["Can I fit a run capacitor with a higher µF?", "Keep to the printed value. A larger one pushes more current through the auxiliary winding, which runs hotter and can burn out.", ["/guides/ceiling-fan-capacitor", "The same question for a ceiling fan"]],
+        ["Which capacitor does a 1 HP single-phase motor need?", "There is no one value, because it depends on the winding. Read the motor’s nameplate or the old capacitor. If both are gone, ask the maker of the motor."],
+        ["Does a motor capacitor have a plus and a minus?", "No. It works on AC, so either way round is right."],
+      ]} />
       <Link className="btn" href="/contact?part=Motor+capacitor">Ask about a motor capacitor</Link>
     </Guide>
   );

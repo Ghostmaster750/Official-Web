@@ -5,7 +5,7 @@ import Link from "next/link";
 import { sectors, inline } from "@/lib/brands";
 import { products } from "@/lib/products";
 import { meta } from "@/lib/site";
-export const metadata = meta({ title: "Components by application", description: "Capacitors, resistors and connectors for solar inverters, EV chargers, industrial controls, appliances and LED drivers. See where each part goes in the circuit.", path: "/applications", share: "applications" });
+export const metadata = meta({ title: "Components for solar, EV, LED and controls", description: "Capacitors, resistors and connectors for solar inverters, EV chargers, controls, appliances and LED drivers. See where each part goes in the circuit.", path: "/applications", share: "applications" });
 export default function Page() {
   return (
     <><Band title="Where our parts work" lead="Follow the power from input to output, and see which component does what." photo="photo-solar" pos="50% 30%" />

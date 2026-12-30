@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { productBy } from "@/lib/products";
+import { productBy, pageOf } from "@/lib/products";
 // Aprica capacitors, front view, all at one scale.
 const pick = [["film", 8], ["x2", 0], ["x2", 7], ["polyester", 0], ["ac-film", 0], ["fan", 6], ["dc-link", 0], ["ac-film", 1], ["dc-link", 1], ["dc-link", 2]];
 export default function Lineup() {
@@ -12,7 +12,7 @@ export default function Lineup() {
         {items.map(({ p, r, x }) => {
           const { L, H, P, D } = r.d, w = Math.max(L, 17), ox = x + (w - L) / 2, y = base - H, lx = ox + (L - P) / 2, cx = x + w / 2;
           return (
-            <Link key={p.slug + r.label} href={`/products/${p.slug}?rating=${encodeURIComponent(r.label)}`} aria-label={`${p.name}, ${r.label}`}>
+            <Link key={p.slug + r.label} href={pageOf(p, p.rows.indexOf(r))} aria-label={`${p.name}, ${r.label}`}>
               <rect className="hit" x={x - 2} y="0" width={w + 4} height="80" />
               <rect className="body" x={ox} y={y} width={L} height={H} rx={p.shape === "dip" ? 2.6 : 0.8} />
               <path className="leg" d={`M${lx} ${base}v7M${lx + P} ${base}v7`} strokeWidth={Math.max(D, 0.6)} />

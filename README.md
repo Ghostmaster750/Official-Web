@@ -18,7 +18,7 @@ Visitors can paste rows from Excel into the form. `lib/bom.js` reads the quantit
 
 ## Old links
 
-`vercel.json` sends every old page address to its new page, so old links and Google results keep working. If you host somewhere other than Vercel, set up those redirects there.
+`vercel.json` sends every old page address to its new page, so old links and Google results keep working. That includes the lighting site that used this domain before. Google still listed its home page, `/lighting` and `/faqs` in December 2026, so keep those three addresses in use. If you host somewhere other than Vercel, set up the redirects there.
 
 ## Change something
 
@@ -26,6 +26,10 @@ Visitors can paste rows from Excel into the form. `lib/bom.js` reads the quantit
 | --- | --- |
 | Phone, email, address, hours | `lib/site.js`, and `public/sj-impex.vcf` for the contact card |
 | Products, ratings, dimensions, specifications | `lib/products.js` |
+| The page of one rating, such as `/products/x2/0-68uf-310v-ac` | Nothing to edit. `lib/parts.js` makes it from `lib/products.js` |
+| Capacitor code pages, such as `/tools/capacitor-code/104` | `lib/codes.js` |
+| Titles and descriptions in Google | `lib/titles.js` for products, `lib/brands.js` for dealerships, categories and applications, `lib/guides.js` for tools and guides |
+| Questions and answers | `lib/faq.js` |
 | The "What to check" notes on product pages | `lib/notes.js` |
 | Dealerships, imported brands, categories, applications | `lib/brands.js` |
 | Tools and guides | `lib/guides.js`, `components/tools`, `app/(site)/guides` |
@@ -40,11 +44,11 @@ Visitors can paste rows from Excel into the form. `lib/bom.js` reads the quantit
 | Colours and layout | `app/globals.css` |
 | Photos and logos | `public/images` and `public/brands`, keeping the same file name |
 
-**Photos.** Replace the original and keep its name. Every build makes the smaller sizes that phones and laptops download (`scripts/images.mjs`). A new product also needs an entry in `lib/notes.js` and a line under its category in `lib/brands.js`. `npm test` tells you if one is missing.
+**Photos.** Replace the original and keep its name. Every build makes the smaller sizes that phones and laptops download (`scripts/images.mjs`). A new product also needs an entry in `lib/notes.js`, `lib/titles.js` and `lib/faq.js`, and a line under its category in `lib/brands.js`. `npm test` tells you if one is missing.
 
 **Link previews.** The pictures that WhatsApp and LinkedIn show are in `public/share`, 1200 × 630, one for each page. Navy is SJ Impex, Indigo is Aprica Components, and the darkest is Aprica Lighting. A new page uses the home picture until it has its own.
 
-**PDFs.** Every Aprica part has its own datasheet in `public/datasheets`, named after the part. The product list is `public/SJ-Impex-LLP-product-list.pdf`. The page behind each PDF is in `print`, under the same name. To change a value:
+**PDFs.** Every Aprica part has its own datasheet in `public/datasheets`, named after the part. The line card is `public/Aprica-Components-line-card.pdf`. The page behind each PDF is in `print`, under the same name. To change a value:
 
 1. Change it in `lib/products.js` or `lib/lighting.js`, and in the page in `print`.
 2. On a datasheet, raise the issue number and the month at the top.
@@ -52,7 +56,14 @@ Visitors can paste rows from Excel into the form. `lib/bom.js` reads the quantit
 
 `sheet` in `lib/products.js` says which PDF belongs to which part. `npm test` tells you if a file is missing, or if one is no longer used.
 
-**Search engines.** After a content change, update the date in `app/sitemap.js`.
+## Search engines
+
+- **Dates.** After a content change, update the date in `app/sitemap.js`, and `updated` in `lib/guides.js` if a guide changed.
+- **Titles.** Put the words a buyer would type first. A title has room for 52 characters before " | SJ Impex", and a description for about 155. `npm test` tells you if one is too long or used twice.
+- **Questions.** Each product, dealership and guide answers real searches. Add one when a buyer asks something new.
+- **Facts for search engines.** `lib/ld.js` and `components/Ld.js` describe the company, the parts and the questions in a form that search engines read. Aprica parts use the type `ProductModel`, for a datasheet. Do not change it to `Product`: Google then asks for a price or reviews, which the site does not show.
+- **Telling Bing.** After a change goes live, `npm run indexnow` sends every address to Bing and the other search engines that use IndexNow. The key is the text file with the long name in `public`. Google finds changes through the sitemap.
+- **Google Search Console.** Add the site there, and submit `https://www.sjimpexllp.com/sitemap.xml`.
 
 ## Run it on your computer
 
@@ -65,7 +76,7 @@ npm run dev
 
 Open http://localhost:3000. `npm run build` writes the finished site to `out`. `npm test` checks the calculators, the search and the parts-list reader.
 
-The wide photographs and several category images are AI-generated illustrations carried over from the previous site. They do not show a specific rating or model.
+The wide photographs and several category images are AI-generated illustrations carried over from the previous site. They do not show a specific rating or model. The fan capacitor in `fan-run.webp` is a computer drawing.
 
 ## Brand rules the site keeps
 

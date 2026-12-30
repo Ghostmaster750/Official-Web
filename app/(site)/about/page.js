@@ -4,7 +4,7 @@ import Words from "@/components/Words";
 import { products } from "@/lib/products";
 import Img from "@/components/Img";
 import { site, meta } from "@/lib/site";
-export const metadata = meta({ title: "About us", description: "SJ Impex is a Mumbai components company, established in 2014. Partners Sachin Mehta, with more than 36 years in the trade, and Dev Mehta run it.", path: "/about", share: "about" });
+export const metadata = meta({ title: "About SJ Impex, Mumbai, established in 2014", description: "SJ Impex is a Mumbai electronic components company, established in 2014. Partners Sachin Mehta, with more than 36 years in the trade, and Dev Mehta run it.", path: "/about", share: "about" });
 const stats = [[36, "+", "years of experience leading the company"], [2014, "", "the year SJ Impex was established"], [7, "", "authorised Indian dealerships"], [products.length, "", "product families in the catalogue"]];
 const how = [
   ["We start with the circuit", "A capacitor can match on value and voltage and still be wrong for the job. Ripple current, ambient temperature, pulse stress and lead pitch all decide how long it lasts. So we ask about the working conditions first, and suggest a part second."],
@@ -20,7 +20,7 @@ export default function Page() {
       <section className="wrap story">
         <h2 data-r="">From Lamington Road to your production line</h2>
         <div className="cols2"><p>Lamington Road is where Mumbai goes for electronics. SJ Impex grew up there. The company was established in 2014 and came out of Valiant Electrosales, a name from the same market. By then Sachin Mehta had already spent more than two decades in the trade, learning which parts last, which questions to ask, and how much a late delivery or a wrong substitute can cost a manufacturer.</p>
-          <p>That experience shapes the company today. From our office at Grant Road East we supply makers of solar inverters, instruments and control systems, lighting and consumer electronics. Some need ten pieces to prove a design. Others need the same part, month after month, for a product already in the field. Both get the same care.</p>
+          <p>That experience shapes the company today. From <Link href="/electronic-components-mumbai">our office at Grant Road East</Link> we supply makers of solar inverters, instruments and control systems, lighting and consumer electronics. Some need ten pieces to prove a design. Others need the same part, month after month, for a product already in the field. Both get the same care.</p>
           <p>We hold authorised dealerships for seven Indian manufacturers: Keltron, Desai Electronics, Elcon India, Gujarat Poly Electronics, Kusum Enterprises, Thakor and Jimcap. We can supply every product in their catalogues. We also import chip resistors, SMD diodes and electrolytic capacitors from HKR, Hottech and Jackcon.</p>
           <p>Alongside these brands we are building our own. Aprica Components covers film and SMD ceramic capacitors, resistors, IC sockets and burg strips, chosen for the ratings our customers design with. Every part has its own datasheet, and the range is growing.</p></div>
       </section>

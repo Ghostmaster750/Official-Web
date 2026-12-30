@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { search } from "@/lib/search";
+import { pageOf } from "@/lib/products";
 import Img from "./Img";
 
 export default function SearchBox({ examples = [] }) {
@@ -22,7 +23,7 @@ export default function SearchBox({ examples = [] }) {
       {open && res && (
         <div className="sugg">
           {list.map(({ product: p, rows }) => (
-            <Link key={p.slug} href={`/products/${p.slug}${rows.length === 1 ? `?rating=${encodeURIComponent(rows[0].label)}` : ""}`}>
+            <Link key={p.slug} href={rows.length === 1 ? pageOf(p, p.rows.indexOf(rows[0])) : `/products/${p.slug}`}>
               <Img name={p.img} size={44} width="44" height="44" />
               <span><b>{p.name}</b>{rows.length > 0 && <small>{[...new Set(rows.map((r) => r.label))].slice(0, 3).join("; ")}</small>}</span>
             </Link>

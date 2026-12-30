@@ -4,7 +4,7 @@ import Circuit from "@/components/Circuit";
 import Crumbs from "@/components/Crumbs";
 import Img from "@/components/Img";
 import ProductCard from "@/components/ProductCard";
-import { sectors, sectorBy, inline, listed } from "@/lib/brands";
+import { sectors, sectorBy, inline } from "@/lib/brands";
 import { circuits } from "@/lib/circuits";
 import { products, productBy, nameOf, span } from "@/lib/products";
 import { meta } from "@/lib/site";
@@ -13,8 +13,8 @@ export const dynamicParams = false;
 export const generateStaticParams = () => sectors.map((s) => ({ slug: s.slug }));
 const placed = (slug) => circuits[slug].filter((c) => c.p);
 export async function generateMetadata({ params }) {
-  const s = sectorBy[(await params).slug], parts = listed([...new Set(placed(s.slug).map((c) => inline(nameOf(productBy[c.p]))))].slice(0, 4));
-  return meta({ title: `Components for ${inline(s.name)}`, description: `Where ${parts} go in ${inline(s.name)}, and what to check in each one. From SJ Impex, Mumbai.`, path: `/applications/${s.slug}`, share: s.slug });
+  const s = sectorBy[(await params).slug];
+  return meta({ title: s.title, description: s.desc, path: `/applications/${s.slug}`, share: s.slug });
 }
 export default async function Page({ params }) {
   const s = sectorBy[(await params).slug], spots = placed(s.slug), used = new Set(spots.map((c) => c.p)), rest = products.filter((p) => p.apps.includes(s.slug) && !used.has(p.slug)), name = inline(s.name);

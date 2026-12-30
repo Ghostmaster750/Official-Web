@@ -2,7 +2,7 @@
 const Cap = ({ x, y, r = 0, hot = true }) => <g transform={`translate(${x} ${y}) rotate(${r})`} className={hot ? "hot" : ""}><path d="M-26 0h19M26 0H7M-7-16v32M7-16v32" /></g>;
 const Box = ({ x, y, w, h, children }) => <g><rect x={x} y={y} width={w} height={h} rx="6" />{[].concat(children).map((t, i, all) => <text key={t} x={x + w / 2} y={y + h / 2 + (i - (all.length - 1) / 2) * 19} textAnchor="middle" dominantBaseline="central">{t}</text>)}</g>;
 const T = ({ x, y, a = "middle", b, children }) => <text x={x} y={y} textAnchor={a} dominantBaseline="central" className={b ? "b" : ""}>{children}</text>;
-const Fig = ({ label, w, h, children, caption }) => <figure className="wiring"><div className="scroll" tabIndex={0} role="region" aria-label="Wiring diagram"><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} style={{ minWidth: Math.min(w, 520) }}>{children}</svg></div><figcaption>{caption}</figcaption></figure>;
+const Fig = ({ label, w, h, children, caption }) => <figure className="wiring"><div className="scroll" tabIndex={0} role="region" aria-label="Wiring diagram"><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} style={{ minWidth: Math.min(w * 0.85, 520) }}>{children}</svg></div><figcaption>{caption}</figcaption></figure>;
 
 export const DcLink = () => (
   <Fig w={640} h={230} label="A source feeds a DC bus. The DC-link capacitor sits across the bus, next to the inverter bridge" caption="The source gives steady current. The bridge takes it in pulses. The capacitor carries the difference.">
@@ -37,6 +37,11 @@ const Motor = ({ x, label, start }) => (
 export const Motors = () => (
   <Fig w={650} h={262} label="A run capacitor stays in series with the auxiliary winding. A start capacitor is disconnected by a switch once the motor is up to speed" caption="The capacitor is in series with the motor’s auxiliary winding. On the right, a switch takes it out once the motor is up to speed.">
     <Motor x={0} label="Always connected" /><Motor x={340} label="Connected at start-up only" start />
+  </Fig>
+);
+export const RunMotor = () => (
+  <Fig w={330} h={262} label="In a ceiling fan, the capacitor sits in series with the auxiliary winding. The main winding connects straight across the mains" caption="The capacitor stays in series with the auxiliary winding for as long as the fan is on.">
+    <Motor x={0} label="Always connected" />
   </Fig>
 );
 export const Regulator = () => (

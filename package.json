@@ -9,7 +9,8 @@
     "prebuild": "node scripts/images.mjs",
     "build": "next build",
     "start": "npx serve out",
-    "test": "node --test test/lib.test.js"
+    "test": "node --test test/lib.test.js",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "engines": {
     "node": ">=20"

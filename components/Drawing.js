@@ -24,6 +24,22 @@ function Dim({ a, b, off, label, u, vertical }) {
 
 export default function Drawing({ shape, d, label }) {
   if (!d) return <p className="nodraw">Dimensions for this rating come with your quotation.</p>;
+  if (shape === "pins") { // an IC socket from above, on its 2.54 mm pitch. rows = distance between the two rows, 0 for single in-line
+    const { pins, rows } = d, P = 2.54, side = rows ? pins / 2 : pins, L = side * P, W = rows + P, u = Math.max(L + W, 22) / 34, x = u * 11, y = u * 6, two = side > 2, at = (i) => x + P / 2 + i * P, low = y + P / 2 + rows, span = +((side - 1) * P).toFixed(2);
+    return (
+      <svg className="drawing" viewBox={`0 0 ${x + L + u * 4} ${y + W + u * 9.5}`} role="img" aria-label={`${label}: pins ${P} mm apart${rows ? `, rows ${rows} mm apart` : ", in one row"}, ${span} mm from the first pin to the last`}>
+        <g className="part" strokeWidth={u * 0.3}>
+          <path d={`M${x} ${y}h${L}v${W}h${-L}${rows ? `v${-(W / 2 - P * 0.45)}a${P * 0.45} ${P * 0.45} 0 000 ${-P * 0.9}` : ""}z`} />
+          {Array.from({ length: side }, (_, i) => <circle key={i} cx={at(i)} cy={low} r={P * 0.27} className={i ? "" : "hole"} />)}
+          {rows > 0 && Array.from({ length: side }, (_, i) => <circle key={i} cx={at(i)} cy={y + P / 2} r={P * 0.27} />)}
+        </g>
+        <Dim a={[at(0), y]} b={[at(side - 1), y]} off={-u * 2} label={f1(span)} u={u * 0.8} />
+        {two && <Dim a={[at(side - 2), y + W]} b={[at(side - 1), y + W]} off={u * 2} label={String(P)} u={u * 0.8} />}
+        {rows > 0 && <Dim a={[x, y + P / 2]} b={[x, low]} off={-u * 3} label={String(rows)} u={u * 0.8} vertical />}
+        <text className="dimt" x={at(0)} y={y + W + u * 5.2} fontSize={u * 2.9} textAnchor="middle">Pin 1</text>
+      </svg>
+    );
+  }
   if (shape === "axial") {
     const { L, B, D, A } = d, W = L + 2 * A, u = W / 62, x = u * 2, y = u * 11 + B / 2;
     const cx = x + W + u * 7 + B / 2;

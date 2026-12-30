@@ -94,7 +94,7 @@
     },
     {
       "source": "/datasheets/sj-impex-line-card.pdf",
-      "destination": "/SJ-Impex-LLP-product-list.pdf",
+      "destination": "/Aprica-Components-line-card.pdf",
       "permanent": true
     },
     {
@@ -154,7 +154,7 @@
     },
     {
       "source": "/datasheet/line-card",
-      "destination": "/SJ-Impex-LLP-product-list.pdf",
+      "destination": "/Aprica-Components-line-card.pdf",
       "permanent": true
     },
     {
@@ -165,6 +165,81 @@
     {
       "source": "/datasheet/:slug",
       "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/SJ-Impex-LLP-product-list.pdf",
+      "destination": "/Aprica-Components-line-card.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/:path(faq|help)",
+      "destination": "/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/:path(about-us|aboutus|company|our-story)",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/:path(contact-us|contactus|get-in-touch|enquiry|enquire)",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/:path(home|index.php)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path(shop|store|product|catalogue|catalog|components)",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/:path(street-light|street-lights|led-street-light|led-street-lights)",
+      "destination": "/lighting/street",
+      "permanent": true
+    },
+    {
+      "source": "/:path(flood-light|flood-lights|led-flood-light|led-flood-lights)",
+      "destination": "/lighting/flood",
+      "permanent": true
+    },
+    {
+      "source": "/:path(high-bay|high-bay-light|high-bay-lights|highbay-lights|led-high-bay-lights)",
+      "destination": "/lighting/high-bay",
+      "permanent": true
+    },
+    {
+      "source": "/:path(panel-light|panel-lights|led-panel-light|led-panel-lights)",
+      "destination": "/lighting/panel",
+      "permanent": true
+    },
+    {
+      "source": "/:path(indoor-lights|outdoor-lights|led-lights|lights|aprica-lighting)",
+      "destination": "/lighting",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/:rest*",
+      "destination": "/lighting",
+      "permanent": true
+    },
+    {
+      "source": "/product/:rest*",
+      "destination": "/lighting",
+      "permanent": true
+    },
+    {
+      "source": "/aprica",
+      "destination": "/aprica-components",
       "permanent": true
     }
   ],
